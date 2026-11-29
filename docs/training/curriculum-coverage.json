@@ -1985,14 +1985,20 @@
       "source_sha256": "dc8b053cb56facd5d6553bec01b52d64d5d984830fa10896634089c03cbf0a92",
       "access": "READABLE",
       "owner": "developer",
-      "collaborators": [],
+      "collaborators": [
+        "qa-uat"
+      ],
       "skill": "implement-feature",
       "prerequisites": [],
-      "maturity": 0,
-      "evidence": {},
-      "next_action": "授權備份 Markdown 文字與程式片段已讀（7230 字元，UTF-8 文字雜湊），附圖與引用待核。候補遞補跨層應用見原覆盤；維持 L0。前次紀錄：按初步主責，讀完整正文、圖片、範例與必要引用，再核前置依賴與原工程證據；空前置目前為待正文核對，不代表無依賴。",
-      "adoption": "UNDECIDED",
-      "adoption_reason": null
+      "maturity": 3,
+      "evidence": {
+        "principles": ".agents/skills/implement-feature/references/csharp-interface-contract.md",
+        "analysis": "docs/training/任務書/csharp-interface.md#來源對照",
+        "implementation": "tests/test_csharp_interface_contract.py"
+      },
+      "next_action": "已核原課文、八張圖與嵌入樣式，完成同一呼叫端的兩種實作、編譯與行為反例。後續在不同需求中驗證替換條件。",
+      "adoption": "APPLICABLE",
+      "adoption_reason": "當同一呼叫端需要替換依賴時採用型別契約，以相同行為測試核對各實作。"
     },
     {
       "id": "5.3.16",

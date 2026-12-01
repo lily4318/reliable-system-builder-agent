@@ -84,6 +84,9 @@ class WaitlistHttpTests(unittest.TestCase):
                 return error.code, None
 
     def review(self, booking_id, body, key=None):
+        return self.review_response(booking_id, body, key)[0]
+
+    def review_response(self, booking_id, body, key=None):
         headers = {"Content-Type": "application/json"}
         if key is not None:
             headers["X-Waitlist-Admin-Key"] = key
@@ -91,15 +94,28 @@ class WaitlistHttpTests(unittest.TestCase):
                           data=json.dumps(body).encode(), headers=headers, method="PUT")
         try:
             with urlopen(request, timeout=10) as response:
-                return response.status
+                return response.status, response.read()
         except HTTPError as error:
             with error:
-                return error.code
+                return error.code, error.read()
 
     def booking(self, booking_id):
         return self.db.execute(
             "SELECT status, eligible FROM booking WHERE id = ?", (booking_id,)
         ).fetchone()
+
+    def test_review_binds_json_boolean_and_rejects_text_without_writing(self):
+        self.assertEqual(self.booking(2), ("waiting", 0))
+        self.assertEqual(self.review(2, {"eligible": True}, self.admin_key), 204)
+        self.assertEqual(self.booking(2), ("waiting", 1))
+        after_approval = self.db.execute("SELECT * FROM booking ORDER BY id").fetchall()
+        receipts = self.receipts()
+
+        status, body = self.review_response(2, {"eligible": "false"}, self.admin_key)
+        self.assertEqual(status, 400)
+        self.assertIn("$.eligible", json.loads(body)["errors"])
+        self.assertEqual(self.db.execute("SELECT * FROM booking ORDER BY id").fetchall(), after_approval)
+        self.assertEqual(self.receipts(), receipts)
 
     def test_review_rejections_do_not_change_database(self):
         before = self.db.execute("SELECT * FROM booking ORDER BY id").fetchall()

@@ -1341,15 +1341,20 @@
       "owner": "developer",
       "collaborators": [
         "devops-sre",
-        "security"
+        "security",
+        "qa-uat"
       ],
       "skill": "implement-feature",
       "prerequisites": [],
-      "maturity": 0,
-      "evidence": {},
-      "next_action": "授權備份 Markdown 文字與程式片段已讀（42332 字元，UTF-8 文字雜湊），附圖與引用待核。候補遞補跨層應用見原覆盤；維持 L0。前次紀錄：TD004-DOTNET-MVC-LAYERS-01：原正文UNREAD/L0；CI44330150070初次red，原生build/錯DI註冊拒絕通過，首HTTP前Python模組遮蔽；修正exact a32d2381 / CI44330834142待驗，未更改C#或門檻。詳原覆盤。",
-      "adoption": "UNDECIDED",
-      "adoption_reason": null
+      "maturity": 3,
+      "evidence": {
+        "principles": ".agents/skills/implement-feature/references/mvc-request-binding.md",
+        "analysis": "docs/training/任務書/mvc-project-template.md#教材與實作對照",
+        "implementation": "examples/dotnet-waitlist/verify_waitlist.py"
+      },
+      "next_action": "已核課文、49 張原圖、版面引用與下載頁。合成 API 以真 HTTP 與 SQLite 驗模型繫結的正常及異常結果，QA 同版獨立核對。陌生需求下的跨層維護另考。",
+      "adoption": "APPLICABLE",
+      "adoption_reason": "採用啟動、控制器及資料服務的分層觀念。範本的 Razor、慣例路由與 SQL Server 對照為屬性路由、JSON 和 SQLite。安裝包行為、SQL Server 與整個網站交付另驗。"
     },
     {
       "id": "4.3.6",

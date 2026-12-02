@@ -1,10 +1,10 @@
 # 工程 Agent 現行訓練主檔
 
-2026-12-01 更新。每次說「繼續訓練」，先讀這裡，再開啟本輪任務書。已確認的架構採八個工程角色、十五項核心技能、十個工作目錄與跨角色任務書。
+2026-12-02 更新。每次說「繼續訓練」，先讀這裡，再開啟本輪任務書。已確認的架構採八個工程角色、十五項核心技能、十個工作目錄與跨角色任務書。
 
 ## 目前工作
 
-下一題是 [MVC 4.3.5 完整專案範本](training/任務書/mvc-project-template.md)。開發者接手，從一個真實 HTTP 請求一路核對路由、模型繫結、控制器和服務，再請 QA 重驗一個尚缺證據的邊界。沿用已完成的 C# 介面與既有 HTTP 測試。這項工作是接續技能所讀的 `NEXT_ACTION`。
+由 PM 接手[陌生網站需求與改期交接](training/任務書/website-scope-handoff.md)。依日常「做網站」入口取得需求，交付可依據工時及工程證據核對的首版範圍。需求改版後由接手者依主檔連到的同版任務交付。
 
 ## 本次確認的訓練順序
 
@@ -12,9 +12,9 @@
 
 ## 最近完成的交接
 
-[C# 5.3.15 介面](training/任務書/csharp-interface.md)已核對指定課文、八張圖和嵌入說明。同一個控制器換用 SQLite 與記憶體實作，各自通過相同的十二項檢查。兩個反例分別驗出漏實作成員與回傳錯誤狀態。本單元依可重現的正反測登錄為 L3。[教材表](training/curriculum-coverage.json)、[可重用的技能參考](../.agents/skills/implement-feature/references/csharp-interface-contract.md)
+[MVC 4.3.5](training/任務書/mvc-project-template.md)已核課文與 49 張圖。本機與 GitHub 在真 HTTP 與 SQLite 驗出布林值與文字的差異，QA 另以空值和非空收據複驗，本章登錄 L3。[逐章證據](training/curriculum-coverage.json) · [工程技能](../.agents/skills/implement-feature/references/mvc-request-binding.md)
 
-先前的[教材進度摘要](training/任務書/curriculum-summary.md)保留需求改版與兩次接手的驗收證據。
+[C# 5.3.15](training/任務書/csharp-interface.md)有兩種儲存實作與正反測。[教材進度摘要](training/任務書/curriculum-summary.md)保留前次需求變更與跨對話驗收。
 
 ## 已確認的目標與進度
 

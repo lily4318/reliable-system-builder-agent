@@ -19,7 +19,7 @@ class DeliveryFirstUseTests(unittest.TestCase):
 
     def run_cli(self, intent, *flags, check=True):
         return subprocess.run(
-            [sys.executable, "-m", "src.delivery_routes", intent,
+            [sys.executable, "-X", "utf8", "-m", "src.delivery_routes", intent,
              "--workspace", str(self.workspace), *flags],
             capture_output=True, check=check, timeout=15,
         )
@@ -38,6 +38,8 @@ class DeliveryFirstUseTests(unittest.TestCase):
         answers.write_text(json.dumps({"purpose": "Synthetic study booking"}), encoding="utf-8")
         website = json.loads(self.run_cli("website", "--answers", str(answers)).stdout)
         self.assertNotIn("purpose", [q["id"] for q in website["missing_intake_questions"]])
+        opening = {item["id"]: item["prior_answer"] for item in website["opening_intake"]}
+        self.assertEqual(opening, {"purpose": "Synthetic study booking", "release": None})
         self.assertFalse(website["specification_draft"]["specification_approved"])
         self.assertEqual(database.read_bytes(), frozen)
 
@@ -61,6 +63,29 @@ class DeliveryFirstUseTests(unittest.TestCase):
         self.assertEqual(rejected.returncode, 2)
         self.assertEqual(database.read_bytes(), before)
         print("DELIVERY_FIRST_USE_PASS workspace=1 website=1 booking=1 resume=1")
+
+    def test_website_opens_with_outcome_and_capacity_before_design(self):
+        self.run_cli("init", "--label", "Anonymous website")
+        first = json.loads(self.run_cli("website").stdout)
+        opening = first["opening_intake"]
+        self.assertEqual([q["id"] for q in opening], ["purpose", "release"])
+        self.assertIn("各能投入多少時間", opening[1]["prompt"])
+        self.assertTrue(all(q["prior_answer"] is None for q in opening))
+        self.assertEqual(len(first["missing_intake_questions"]), 13)
+        skills = first["skills"]
+        self.assertLess(skills.index("project-scope"), skills.index("architecture-design"))
+
+        answers = self.root / "scope.json"
+        answers.write_text(json.dumps({"release": "By Friday"}), encoding="utf-8")
+        partial = json.loads(self.run_cli("website", "--answers", str(answers)).stdout)
+        self.assertEqual(partial["opening_intake"][1]["prior_answer"], "By Friday")
+
+        complete = {"purpose": "Open a local timetable", "release": "Two days, one editor for one hour"}
+        answers.write_text(json.dumps(complete), encoding="utf-8")
+        known = json.loads(self.run_cli("website", "--answers", str(answers)).stdout)
+        self.assertEqual({q["id"]: q["prior_answer"] for q in known["opening_intake"]}, complete)
+        self.assertEqual(len(known["missing_intake_questions"]), 11)
+        self.assertFalse(known["specification_draft"]["specification_approved"])
 
     def test_failed_setup_leaves_destination_available_for_fresh_init(self):
         with patch.object(delivery.workbench_learning, "setup", side_effect=OSError("fixture")):

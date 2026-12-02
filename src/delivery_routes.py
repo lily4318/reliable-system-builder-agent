@@ -19,14 +19,18 @@ INTENTS = {
     "修復": "repair",
 }
 ROUTES = {
-    "website": ("project-intake", "requirements-spec", "architecture-design",
-                "implement-feature", "test-and-acceptance", "deployment"),
+    "website": ("project-intake", "requirements-spec", "project-scope",
+                "architecture-design", "implement-feature", "test-and-acceptance", "deployment"),
     "booking": ("project-scope", "architecture-design", "implement-feature",
                 "test-and-acceptance", "deployment", "security-review"),
     "repair": ("resume-project", "debug-and-repair", "test-and-acceptance"),
     "resume": ("resume-project", "project-control"),
 }
 REVIEW_REQUIRED = "NEEDS_EXISTING_PROJECT_SCOPE"
+OPENING_INTAKE = (
+    ("purpose", "第一版要讓誰完成哪一件最重要的事？"),
+    ("release", "最晚何時要用？交付前有哪些人能投入、各能投入多少時間？"),
+)
 
 
 def initialize_workspace(path, label):
@@ -99,6 +103,12 @@ def route(intent, snapshot, *, answers=None, stepwise=False):
         result["missing_intake_questions"] = [
             question for question in website_discovery.questions()["questions"]
             if question["id"] in pending
+        ]
+        supplied = answers or {}
+        result["opening_intake"] = [
+            {"id": field, "prompt": prompt,
+             "prior_answer": None if field in pending else supplied[field].strip()}
+            for field, prompt in OPENING_INTAKE
         ]
         result["specification_draft"] = draft
     return result

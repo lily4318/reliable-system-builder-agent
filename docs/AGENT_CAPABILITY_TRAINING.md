@@ -4,17 +4,17 @@
 
 ## 目前工作
 
-故事節的縮期頁已交付。學習評估者接手[網站訪談與改期交接](training/任務書/website-scope-handoff.md)，從一般網站入口給沒有前文的接案者另一個需求，驗證訪談修正。
+下一題是 [SQL 3.1.1 建立範例資料庫](training/任務書/sql-demo-db.md)。這是 SQL 查詢、更新及交易的先修起點。開發者接手，比對原教材、建表及資料來源，沿用已驗成果，QA 重驗一個尚缺證據的情境。
 
-## 本次確認的訓練順序
+## 接案與改期
 
-先完成 MVC 4.3.5 的跨層實測，再從日常「做網站」入口給 PM 一句全新的匿名需求，觀察首次答覆與查證過程。首版方案列明必要成果、期限、人力、估時依據、待驗及延後項目。第三段縮短交期，替換現行任務與驗收，由沒有前文的人從本主檔找到新版並交付。覆盤比對估時與實際耗時、必要檢查、重工和人工介入，再依結果修正原訪談。這三段使用公開合成資料。
+使用者於 12 月 1 日確認的三段訓練已完成。今後接新站時先問首版成果、期限與可用人時。由 PM 自查工程實證、估算工程與 QA 的時間、寫清延後範圍。需求改版即替換原任務與驗收，再由另一位從主檔接手。[網站交付入口](WEBSITE_BOOKING_DELIVERY.md) · [範圍規劃](../.agents/skills/project-scope/SKILL.md)
 
 ## 最近完成的交接
 
-[MVC 4.3.5](training/任務書/mvc-project-template.md)已核課文與 49 張圖。本機與 GitHub 在真 HTTP 與 SQLite 驗出布林值與文字的差異，QA 另以空值和非空收據複驗，本章登錄 L3。[逐章證據](training/curriculum-coverage.json) · [工程技能](../.agents/skills/implement-feature/references/mvc-request-binding.md)
+[故事節改期與陌生需求覆驗](training/任務書/website-scope-handoff.md)記錄兩版範圍、交件與估時差異。接手者交出[首日兩場的離線網頁](../examples/story-festival/index.html)，獨立 QA 在 375 像素寬核對。工程活躍 1 分 57 秒，等候接續使端到端超過 25 分鐘。新版網站入口經另一道器材題覆驗，接案者沿用期限、先問可用人時，並引用上一案實際工時界定離線首版。
 
-[C# 5.3.15](training/任務書/csharp-interface.md)有兩種儲存實作與正反測。[教材進度摘要](training/任務書/curriculum-summary.md)保留前次需求變更與跨對話驗收。
+[MVC 4.3.5](training/任務書/mvc-project-template.md)完成真 HTTP 與資料庫正反測，[C# 5.3.15](training/任務書/csharp-interface.md)完成介面替換。兩章達 L3。[逐章證據](training/curriculum-coverage.json) · [先前的教材摘要交接](training/任務書/curriculum-summary.md)
 
 ## 已確認的目標與進度
 

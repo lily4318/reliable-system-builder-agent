@@ -7,6 +7,16 @@ description: "完成某功能、實作網站。developer 角色；交付 impleme
 ## 開工
 讀根 AGENTS.md、適用角色指令與正式專案來源。使用私人工作區的 `context` 取得既有產物及有效經驗，不把工作區當成正式來源或額外授權。前置產物：specification、architecture、plan。缺件時先完成必要前置或說明阻塞；不假造產物。
 
+## 網站製作組件
+
+已核准清單的欄位、順序與內容，且要交離線唯讀單頁時，可把 UTF-8 CSV 套入[單頁版型](assets/offline-table.html)。從儲存庫根目錄執行下列命令。第一列是核准欄名，資料以文字呈現。更新時重新產生同一個輸出檔。
+
+```text
+python .agents/skills/implement-feature/scripts/render_offline_table.py approved.csv --title "已確認的頁面標題" --output site/index.html
+```
+
+依[版面交接](../architecture-design/references/website-layout-brief.md)完成後，把原始資料、成品與待核差異交 QA。需要模組或 API 時，依任務查用[C# 介面替換](references/csharp-interface-contract.md)或[MVC 請求繫結](references/mvc-request-binding.md)。
+
 ## 執行
 先核對已授權候選工作區與規格確認；只做最小可運作垂直切片。讀現有程式及案例知識，寫實際程式與正反測，執行它們、讀完整錯誤、修復後重測。產物記錄檔案、commit、測試命令和結果；不把空函式或計畫當交付。
 

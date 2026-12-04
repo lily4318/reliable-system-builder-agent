@@ -21,6 +21,12 @@ python -m src.delivery_routes resume --workspace <已授權工作區> --stepwise
 
 首次使用，在已有父目錄的私人位置選全新子資料夾，執行 init。成功回傳 WORKSPACE_INITIALIZED，並準備工作台、任務和學習紀錄。既有資料夾會拒絕初始化。website、booking、resume、repair 命令唯讀回傳可先做的任務、當前需確認的事項及建議技能。施工仍使用工作台原 start／finish、權限驗證、相依與版本。新站無既有工作包時，入口以原訪談規格預填，只列未答欄位並保留整份規格審閱。接續時先讀既有 scope、已交付成品和狀態，驗證之後才選下個步驟。
 
+## 依任務取用技能組件
+
+從既有[技能目錄](../config/skill-catalog.json)選本案需要的角色。每項 `resources` 說明何時讀指引、取用範本或執行工具。工作台的 `skills`、角色 `context` 與平常的「做網站／接預約／修復／繼續」入口都回到這份目錄。交付入口的 `skill_packages` 只列該路線的技能及其組件。
+
+參考畫面要改成網站時，架構師填[版面交接](../.agents/skills/architecture-design/references/website-layout-brief.md)。若首版是離線唯讀清單，開發者從[實作技能](../.agents/skills/implement-feature/SKILL.md#網站製作組件)以核准欄位產生單頁。QA 用[版面驗收](../.agents/skills/test-and-acceptance/references/website-visual-review.md)實測，必要時留下並排圖。功能、資料寫入與發布依各自原有的施工及驗收路線。
+
 ## 網站路線
 
 1. 新案先確認誰要用第一版完成什麼、最晚何時要用、有哪些人及可投入的工時。日常對話只問會改變首版的缺口。入口的 `opening_intake` 同時給出開場用語與原答。已有交期就沿用，只補問仍缺的人力或工時；資訊齊全便直接界定首版。完整 13 題留在後續可編輯規格。PM 在進入設計前核對相近成品與驗收，以可查證的依據列出首版、延後項目、工時區間及假設。缺證據的功能先安排最小試做。

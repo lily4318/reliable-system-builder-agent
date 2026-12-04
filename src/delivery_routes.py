@@ -86,8 +86,10 @@ def route(intent, snapshot, *, answers=None, stepwise=False):
 
     one_step = stepwise or intent == "逐步查看"
     ready = checkpoint["ready_task_ids"]
+    catalog = team_workbench.catalog()
     result = {
         **checkpoint, "intent": normalized, "skills": ROUTES[normalized],
+        "skill_packages": [catalog[skill] for skill in ROUTES[normalized]],
         "mode": "ONE_STEP" if one_step else "CONTINUE",
         "next_task_ids": ready[:1] if one_step else ready,
         "current_questions": [

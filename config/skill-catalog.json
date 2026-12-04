@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "skills": [
+    {
+      "id": "project-intake",
+      "role": "system-lead",
+      "trigger": "我想建網站、幫我做系統",
+      "requires": [],
+      "produces": "requirements",
+      "path": ".agents/skills/project-intake/SKILL.md",
+      "resources": [
+        {
+          "kind": "guide",
+          "when": "新網站首次訪談、預填已知條件",
+          "path": "docs/WEBSITE_BOOKING_DELIVERY.md"
+        },
+        {
+          "kind": "template",
+          "when": "後續審閱完整網站需求",
+          "path": "evaluations/interaction/website-intake-questions.json"
+        }
+      ]
+    },
+    {
+      "id": "requirements-spec",
+      "role": "architect",
+      "trigger": "整理規格、修改需求",
+      "requires": [
+        "requirements"
+      ],
+      "produces": "specification",
+      "path": ".agents/skills/requirements-spec/SKILL.md",
+      "resources": [
+        {
+          "kind": "guide",
+          "when": "核對可編輯的訪談與規格草稿",
+          "path": "docs/WEBSITE_INTAKE_UI.md"
+        },
+        {
+          "kind": "tool",
+          "when": "轉交已審閱的規格與拒絕項目",
+          "path": "src/website_review_handoff.py"
+        }
+      ]
+    },
+    {
+      "id": "architecture-design",
+      "role": "architect",
+      "trigger": "設計架構、比較方案",
+      "requires": [
+        "specification"
+      ],
+      "produces": "architecture",
+      "path": ".agents/skills/architecture-design/SKILL.md",
+      "resources": [
+        {
+          "kind": "template",
+          "when": "已有版面參考，或要界定手機與桌面的可驗差異",
+          "path": ".agents/skills/architecture-design/references/website-layout-brief.md"
+        },
+        {
+          "kind": "guide",
+          "when": "需取捨服務與資料層責任",
+          "path": "docs/ARCHITECTURE.md"
+        }
+      ]
+    },
+    {
+      "id": "task-planning",
+      "role": "system-lead",
+      "trigger": "拆解任務、規劃施工",
+      "requires": [
+        "specification",
+        "architecture"
+      ],
+      "produces": "plan",
+      "path": ".agents/skills/task-planning/SKILL.md",
+      "resources": [
+        {
+          "kind": "template",
+          "when": "由需求拆出有主責、相依與停點的工作",
+          "path": "templates/WORK_ARTIFACTS.md"
+        },
+        {
+          "kind": "tool",
+          "when": "在授權工作台排序或修訂相依任務",
+          "path": "src/workbench_tasks.py"
+        }
+      ]
+    },
+    {
+      "id": "implement-feature",
+      "role": "developer",
+      "trigger": "完成某功能、實作網站",
+      "requires": [
+        "specification",
+        "architecture",
+        "plan"
+      ],
+      "produces": "implementation",
+      "path": ".agents/skills/implement-feature/SKILL.md",
+      "resources": [
+        {
+          "kind": "tool",
+          "when": "核准的列式資料要製成離線唯讀單頁",
+          "path": ".agents/skills/implement-feature/scripts/render_offline_table.py"
+        },
+        {
+          "kind": "asset",
+          "when": "調整離線清單的版型",
+          "path": ".agents/skills/implement-feature/assets/offline-table.html"
+        },
+        {
+          "kind": "guide",
+          "when": "替換 C# 儲存實作時核對行為契約",
+          "path": ".agents/skills/implement-feature/references/csharp-interface-contract.md"
+        },
+        {
+          "kind": "guide",
+          "when": "追查 MVC 路由、輸入繫結及資料寫入",
+          "path": ".agents/skills/implement-feature/references/mvc-request-binding.md"
+        },
+        {
+          "kind": "example",
+          "when": "需要多狀態互動網站的現成工程範例",
+          "path": "examples/editorial-site/index.html"
+        }
+      ]
+    },
+    {
+      "id": "debug-and-repair",
+      "role": "developer",
+      "trigger": "功能壞了、幫我除錯",
+      "requires": [],
+      "produces": "repair",
+      "path": ".agents/skills/debug-and-repair/SKILL.md",
+      "resources": [
+        {
+          "kind": "guide",
+          "when": "用既有失敗紀錄界定修復範圍",
+          "path": "docs/INCIDENT_RECOVERY.md"
+        },
+        {
+          "kind": "test",
+          "when": "核對中斷後重試與讀回結果",
+          "path": "tests/test_recovery_reconciler.py"
+        }
+      ]
+    },
+    {
+      "id": "test-and-acceptance",
+      "role": "qa-uat",
+      "trigger": "測試網站、驗收功能",
+      "requires": [
+        "implementation"
+      ],
+      "produces": "qa",
+      "path": ".agents/skills/test-and-acceptance/SKILL.md",
+      "resources": [
+        {
+          "kind": "guide",
+          "when": "核對真實畫面、可操作結果與獲准的視覺差異",
+          "path": ".agents/skills/test-and-acceptance/references/website-visual-review.md"
+        },
+        {
+          "kind": "tool",
+          "when": "已有同條件的兩組本地截圖，要組成並排報告",
+          "path": ".agents/skills/test-and-acceptance/scripts/compare_views.py"
+        },
+        {
+          "kind": "test",
+          "when": "互動網站需驗桌面與手機的實際操作",
+          "path": "src/editorial_browser_test.py"
+        }
+      ]
+    },
+    {
+      "id": "deployment",
+      "role": "devops-sre",
+      "trigger": "部署、處理 CI 或版本",
+      "requires": [
+        "implementation",
+        "qa",
+        "security-review"
+      ],
+      "produces": "deployment-plan",
+      "path": ".agents/skills/deployment/SKILL.md",
+      "resources": [
+        {
+          "kind": "guide",
+          "when": "準備版本交付、確認狀態或回退",
+          "path": "docs/RELEASE_REVIEW_AND_ROLLBACK.md"
+        },
+        {
+          "kind": "guide",
+          "when": "需由本人操作必要的帳號步驟",
+          "path": "docs/BEGINNER_ACCOUNT_ONBOARDING.md"
+        }
+      ]
+    },
+    {
+      "id": "security-review",
+      "role": "security",
+      "trigger": "檢查權限、隱私及安全",
+      "requires": [
+        "architecture"
+      ],
+      "produces": "security-review",
+      "path": ".agents/skills/security-review/SKILL.md",
+      "resources": [
+        {
+          "kind": "guide",
+          "when": "核對資料可見範圍及授權",
+          "path": "config/agent-policy.yaml"
+        },
+        {
+          "kind": "guide",
+          "when": "依產品情境找已有的工程證據",
+          "path": "knowledge/ENGINEERING_PATTERNS.md"
+        }
+      ]
+    },
+    {
+      "id": "learn-from-feedback",
+      "role": "learning-evaluator",
+      "trigger": "記住這個、記錄成功或失敗案例",
+      "requires": [],
+      "produces": "learning-note",
+      "path": ".agents/skills/learn-from-feedback/SKILL.md",
+      "resources": [
+        {
+          "kind": "template",
+          "when": "把實際回饋或失敗整理成案例",
+          "path": "templates/WORK_ARTIFACTS.md"
+        },
+        {
+          "kind": "tool",
+          "when": "在授權工作區登錄回饋、查已採用記錄",
+          "path": "src/workbench_learning.py"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-distillation",
+      "role": "learning-evaluator",
+      "trigger": "整理學到的事、蒸餾",
+      "requires": [],
+      "produces": "knowledge-review",
+      "path": ".agents/skills/knowledge-distillation/SKILL.md",
+      "resources": [
+        {
+          "kind": "guide",
+          "when": "查既有工程原則、證據與適用界線",
+          "path": "knowledge/ENGINEERING_PATTERNS.md"
+        },
+        {
+          "kind": "guide",
+          "when": "決定合併經驗或安排換題驗證",
+          "path": "docs/training/CORE_TRAINING_PRINCIPLES.md"
+        }
+      ]
+    },
+    {
+      "id": "resume-project",
+      "role": "system-lead",
+      "trigger": "繼續、目前進度",
+      "requires": [],
+      "produces": "resume-note",
+      "path": ".agents/skills/resume-project/SKILL.md",
+      "resources": [
+        {
+          "kind": "guide",
+          "when": "在工作台或 GitHub 從最新狀態接手",
+          "path": "docs/TEAM_WORKBENCH.md"
+        },
+        {
+          "kind": "tool",
+          "when": "依現有任務與相依找下一個可做動作",
+          "path": "src/delivery_next_step.py"
+        }
+      ]
+    },
+    {
+      "id": "project-scope",
+      "role": "project-manager",
+      "trigger": "確認範圍、時程、投入上限、最小可用版本",
+      "requires": [
+        "specification"
+      ],
+      "produces": "delivery-scope",
+      "path": ".agents/skills/project-scope/SKILL.md",
+      "resources": [
+        {
+          "kind": "template",
+          "when": "估首版成果、可用人時與待驗工作",
+          "path": "templates/WORK_ARTIFACTS.md"
+        },
+        {
+          "kind": "example",
+          "when": "比較估工與驗收等待對交期的影響",
+          "path": "docs/training/任務書/website-scope-handoff.md"
+        }
+      ]
+    },
+    {
+      "id": "project-control",
+      "role": "project-manager",
+      "trigger": "追蹤進度、管理延期、控制變更、避免過度工程",
+      "requires": [
+        "delivery-scope"
+      ],
+      "produces": "delivery-progress",
+      "path": ".agents/skills/project-control/SKILL.md",
+      "resources": [
+        {
+          "kind": "guide",
+          "when": "變更規格後重新安排進度、阻礙與交接",
+          "path": "docs/TEAM_WORKBENCH.md"
+        },
+        {
+          "kind": "tool",
+          "when": "查當下主責可繼續的任務",
+          "path": "src/delivery_next_step.py"
+        }
+      ]
+    },
+    {
+      "id": "delivery-review",
+      "role": "project-manager",
+      "trigger": "階段交付、完成標準、停止開發",
+      "requires": [
+        "delivery-scope",
+        "delivery-progress"
+      ],
+      "produces": "delivery-review",
+      "path": ".agents/skills/delivery-review/SKILL.md",
+      "resources": [
+        {
+          "kind": "guide",
+          "when": "判斷可交付內容與下一個核准動作",
+          "path": "docs/RELEASE_REVIEW_AND_ROLLBACK.md"
+        },
+        {
+          "kind": "example",
+          "when": "接續交付、等待及未達期限的實際紀錄",
+          "path": "docs/training/任務書/website-scope-handoff.md"
+        }
+      ]
+    }
+  ]
+}

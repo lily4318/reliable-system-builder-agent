@@ -1,0 +1,306 @@
+{
+  "browserAcceptance": {
+    "browser": "158.0.8127.89",
+    "startedAt": "2026-12-04T08:13:32.143Z",
+    "views": [
+      {
+        "device": "desktop",
+        "kind": "reference",
+        "viewport": [
+          1280,
+          800
+        ],
+        "dpr": 1,
+        "zoom": 1,
+        "scroll": [
+          0,
+          0
+        ],
+        "afterReload": [
+          [
+            "巡迴點",
+            "到站時段",
+            "舊版編號"
+          ],
+          [
+            "東岸閱讀角",
+            "09:10",
+            "A01"
+          ],
+          [
+            "河畔站",
+            "11:00",
+            "B02"
+          ]
+        ],
+        "scrollWidth": 1280,
+        "layout": "table",
+        "offline": true,
+        "screenshot": "views\\desktop-reference.png",
+        "sha256": "c0e971d4ec6ed447522ef11b68abc41c476d0fccacf496bfd9ae2b891483393d"
+      },
+      {
+        "device": "desktop",
+        "kind": "delivery",
+        "viewport": [
+          1280,
+          800
+        ],
+        "dpr": 1,
+        "zoom": 1,
+        "scroll": [
+          0,
+          0
+        ],
+        "afterReload": [
+          [
+            "巡迴點",
+            "到站時段",
+            "服務"
+          ],
+          [
+            "東岸閱讀角",
+            "09:40–10:15",
+            "還書與取書"
+          ],
+          [
+            "河畔 A&B 站",
+            "11:20–12:00",
+            "借書, 交換書籤"
+          ],
+          [
+            "樹屋書車",
+            "14:00–14:30",
+            ""
+          ]
+        ],
+        "scrollWidth": 1280,
+        "layout": "table",
+        "offline": true,
+        "screenshot": "views\\desktop-delivery.png",
+        "sha256": "18b496f31d2426fb5dfa31683db435070dc3bdaa59823d96ad2407fef012869d"
+      },
+      {
+        "device": "mobile",
+        "kind": "reference",
+        "viewport": [
+          390,
+          844
+        ],
+        "dpr": 1,
+        "zoom": 1,
+        "scroll": [
+          0,
+          0
+        ],
+        "afterReload": [
+          [
+            "巡迴點",
+            "到站時段",
+            "舊版編號"
+          ],
+          [
+            "東岸閱讀角",
+            "09:10",
+            "A01"
+          ],
+          [
+            "河畔站",
+            "11:00",
+            "B02"
+          ]
+        ],
+        "scrollWidth": 390,
+        "layout": "table",
+        "offline": true,
+        "screenshot": "views\\mobile-reference.png",
+        "sha256": "9f568791c5615682c6a54931a64c806af1c04066bc42bf6ee154845fc0be56ad"
+      },
+      {
+        "device": "mobile",
+        "kind": "delivery",
+        "viewport": [
+          390,
+          844
+        ],
+        "dpr": 1,
+        "zoom": 1,
+        "scroll": [
+          0,
+          0
+        ],
+        "afterReload": [
+          [
+            "巡迴點",
+            "到站時段",
+            "服務"
+          ],
+          [
+            "東岸閱讀角",
+            "09:40–10:15",
+            "還書與取書"
+          ],
+          [
+            "河畔 A&B 站",
+            "11:20–12:00",
+            "借書, 交換書籤"
+          ],
+          [
+            "樹屋書車",
+            "14:00–14:30",
+            ""
+          ]
+        ],
+        "scrollWidth": 390,
+        "layout": "station by station",
+        "offline": true,
+        "screenshot": "views\\mobile-delivery.png",
+        "sha256": "2f7895549d98280bef8f768ec93f6168ca6aa502ef2d852043c0546738bdb94f"
+      }
+    ],
+    "widths": [
+      {
+        "width": 320,
+        "scrollWidth": 320,
+        "cellDisplay": "grid",
+        "tableDisplay": "block",
+        "fieldsMatch": true,
+        "stacked": true
+      },
+      {
+        "width": 608,
+        "scrollWidth": 608,
+        "cellDisplay": "grid",
+        "tableDisplay": "block",
+        "fieldsMatch": true,
+        "stacked": true
+      },
+      {
+        "width": 609,
+        "scrollWidth": 609,
+        "cellDisplay": "table-cell",
+        "tableDisplay": "table",
+        "fieldsMatch": true,
+        "stacked": false
+      },
+      {
+        "width": 768,
+        "scrollWidth": 768,
+        "cellDisplay": "table-cell",
+        "tableDisplay": "table",
+        "fieldsMatch": true,
+        "stacked": false
+      }
+    ],
+    "report": [
+      {
+        "display": "desktop",
+        "width": 1280,
+        "imageHashesMatch": 4,
+        "pairsSideBySide": 2,
+        "offline": true,
+        "reloadedOffline": true,
+        "headingsAndFindingsMatch": true,
+        "pairs": [
+          [
+            {
+              "x": 38.390625,
+              "y": 515.5,
+              "right": 632
+            },
+            {
+              "x": 648,
+              "y": 515.5,
+              "right": 1241.609375
+            }
+          ],
+          [
+            {
+              "x": 38.390625,
+              "y": 1017.140625,
+              "right": 632
+            },
+            {
+              "x": 648,
+              "y": 1017.140625,
+              "right": 1241.609375
+            }
+          ]
+        ]
+      },
+      {
+        "display": "mobile",
+        "width": 390,
+        "imageHashesMatch": 4,
+        "pairsSideBySide": 2,
+        "offline": true,
+        "reloadedOffline": true,
+        "headingsAndFindingsMatch": true,
+        "pairs": [
+          [
+            {
+              "x": 16,
+              "y": 815.46875,
+              "right": 191.796875
+            },
+            {
+              "x": 198.1875,
+              "y": 815.46875,
+              "right": 374
+            }
+          ],
+          [
+            {
+              "x": 16,
+              "y": 1052.875,
+              "right": 191.796875
+            },
+            {
+              "x": 198.1875,
+              "y": 1052.875,
+              "right": 374
+            }
+          ]
+        ]
+      }
+    ],
+    "externalRequests": [],
+    "errors": [],
+    "inputSha256": {
+      "approved.csv": "8bcd2ca2a3106bdf8841a18d73287b4175c59874abc53e36be666e27155b6f3f",
+      "reference.html": "5c0a807734f5fff325b9ccd47234a8ca2ba183457cfb3a2eaab76f2d6e8f05ec"
+    },
+    "outputSha256": {
+      "index.html": "da8fc5e1563ca23e9002828cf6daf97ee6812f96fe26acb795e61f4d8c30bb5d",
+      "review.html": "ff8c3e1a92e564eb983ed0a0201d7abdaa5061864dfd026440d2d39ed6c7d424"
+    },
+    "reportGeneration": {
+      "title": "巡迴書車停靠表｜新舊畫面比較",
+      "findings": [
+        "三個欄名和三站的九格資料均與核准 CSV 相符。「河畔 A&B 站」保留 &，「借書, 交換書籤」保留逗號，樹屋書車的服務欄留白。",
+        "舊頁列出兩站和「舊版編號」。新頁依核准稿列三站，第三欄為「服務」。",
+        "桌面三欄橫向對齊。手機依巡迴點、到站時段、服務逐站向下排列。在 320、390、608、609、768 與 1280 像素寬下，新頁均無水平溢出。",
+        "Chrome 158.0.8127.89 在離線狀態下直接開啟本機檔，再重新載入，桌機與手機視窗都能讀到三站。每組新舊圖都從頁首擷取，像素比例為 1，縮放為 100%。",
+        "手機畫面來自電腦版 Chrome 的觸控裝置模擬。實體手機、其他瀏覽器與社區讀者試用尚待驗證。"
+      ],
+      "toolSha256": "fc0e04091f8e3b2595359786da435e99040696d3e06aaaaec5ae7a35be842a60",
+      "originalOutputSha256": "ff8c3e1a92e564eb983ed0a0201d7abdaa5061864dfd026440d2d39ed6c7d424"
+    },
+    "finishedAt": "2026-12-04T08:13:34.14Z"
+  },
+  "independentRegeneration": {
+    "checkedAt": "2026-12-04T16:14:08.303+08:00",
+    "browserStart": "2026-12-04T08:13:32.143Z",
+    "browserFinish": "2026-12-04T08:13:34.14Z",
+    "browserSeconds": 1.997,
+    "rawExternalCliBytesEqualFinal": true,
+    "findings": 5,
+    "fourScreenshotBytesMatchPrior": true,
+    "inputsMatchPrior": true,
+    "sha256": {
+      "index.html": "da8fc5e1563ca23e9002828cf6daf97ee6812f96fe26acb795e61f4d8c30bb5d",
+      "review.html": "ff8c3e1a92e564eb983ed0a0201d7abdaa5061864dfd026440d2d39ed6c7d424"
+    },
+    "comparisonToolSha256": "fc0e04091f8e3b2595359786da435e99040696d3e06aaaaec5ae7a35be842a60"
+  }
+}

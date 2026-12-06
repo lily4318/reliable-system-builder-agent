@@ -655,7 +655,7 @@
       "id": "3.1.1",
       "title": "建立範例資料庫",
       "source_url": "https://hackmd.io/@johnsonnote/sqlds_demo_db",
-      "source_sha256": "a36d2bcb5326be084aaedc4bb72cc660b43e31decdbfa7ccf02ff337fdd41fe7",
+      "source_sha256": "3e01cfc26254c8cdfe758ca794888299ee33a6200cc5309b12d51beda99fdabd",
       "access": "READABLE",
       "owner": "developer",
       "collaborators": [
@@ -663,11 +663,16 @@
       ],
       "skill": "implement-feature",
       "prerequisites": [],
-      "maturity": 0,
-      "evidence": {},
-      "next_action": "實讀1541字元Markdown；6圖、共用embed、SQLDemoTable/SQLDemoData兩preview未取得（原頁open失敗、授權備份名稱搜尋無匹配）。自寫隔離SQLite fixture非原sqldb或SSMS建置。L0保留。",
-      "adoption": "UNDECIDED",
-      "adoption_reason": null
+      "maturity": 4,
+      "evidence": {
+        "principles": ".agents/skills/implement-feature/references/sql-server-demo-bootstrap.md",
+        "analysis": "docs/training/任務書/sql-demo-db.md#教材與實作對照",
+        "implementation": "src/sql_demo_db.py",
+        "repair": "docs/training/任務書/sql-demo-db.md#故障與修復"
+      },
+      "next_action": "原課文、六圖、共用樣式、兩份腳本已核。SQL Server 2019 實建及獨立逐值比對通過。已重現並修正批次輸入假成功，跨應用遷移另驗。",
+      "adoption": "APPLICABLE",
+      "adoption_reason": "專用空庫初始化採固定來源、同連線交易與提交後讀回，適用 SQL Server 教材重建。"
     },
     {
       "id": "3.1.2",

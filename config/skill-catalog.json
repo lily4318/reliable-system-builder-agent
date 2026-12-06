@@ -121,6 +121,11 @@
           "path": ".agents/skills/implement-feature/references/mvc-request-binding.md"
         },
         {
+          "kind": "guide",
+          "when": "從 SQL 3.1.1 原教材在 SQL Server 空庫建表、載入與獨立查核",
+          "path": ".agents/skills/implement-feature/references/sql-server-demo-bootstrap.md"
+        },
+        {
           "kind": "example",
           "when": "需要多狀態互動網站的現成工程範例",
           "path": "examples/editorial-site/index.html"

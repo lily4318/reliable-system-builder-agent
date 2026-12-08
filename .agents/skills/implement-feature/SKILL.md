@@ -19,6 +19,8 @@ python .agents/skills/implement-feature/scripts/render_offline_table.py approved
 
 從課程原件建立 SQL Server 練習庫時，按[建置與讀回指引](references/sql-server-demo-bootstrap.md)確認目標、固定建表及資料版本，再把逐表驗收與可重跑命令交 QA。
 
+網站要列出「沒有明細的主檔」時，先定主檔範圍、有效業務鍵及空值處理，再用[未配對明細查詢](references/sql-unmatched-rows.md)交付可重跑的報表及邊界案例。
+
 ## 執行
 先核對已授權候選工作區與規格確認；只做最小可運作垂直切片。讀現有程式及案例知識，寫實際程式與正反測，執行它們、讀完整錯誤、修復後重測。產物記錄檔案、commit、測試命令和結果；不把空函式或計畫當交付。
 

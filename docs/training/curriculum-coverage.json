@@ -688,11 +688,15 @@
       "prerequisites": [
         "3.1.1"
       ],
-      "maturity": 0,
-      "evidence": {},
-      "next_action": "實讀5899字元原Markdown，5圖/共用embed未取得；SQL歷史、關聯/集合、標準與方言、DDL/DML/DCL/TCL；TD004-SQL-SEMANTICS-01 集合與NULL、RETURNING及語意差異局部實證，非歷史各項查核或原生T-SQL。L0。",
-      "adoption": "UNDECIDED",
-      "adoption_reason": null
+      "maturity": 3,
+      "evidence": {
+        "principles": ".agents/skills/implement-feature/references/sql-unmatched-rows.md",
+        "analysis": "docs/training/任務書/sql-language-semantics.md#先預測再查詢",
+        "implementation": "examples/sql-reports/products-without-sales.sql"
+      },
+      "next_action": "已核課文、五圖、版面嵌入。SQL Server 2019 實測六種情境，QA 在獨立實例以七組事前預測覆驗。跨租戶或正式站效能需另有證據。",
+      "adoption": "APPLICABLE",
+      "adoption_reason": "報表需排除無明細的誤判時，先限定有效主檔鍵、按業務鍵做存在性判斷，用含空值及重複的資料核對逐列結果。"
     },
     {
       "id": "3.2.1",

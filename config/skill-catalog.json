@@ -126,6 +126,11 @@
           "path": ".agents/skills/implement-feature/references/sql-server-demo-bootstrap.md"
         },
         {
+          "kind": "guide",
+          "when": "網站報表要列出沒有明細的主檔，需核對空值、重複與輸出順序",
+          "path": ".agents/skills/implement-feature/references/sql-unmatched-rows.md"
+        },
+        {
           "kind": "example",
           "when": "需要多狀態互動網站的現成工程範例",
           "path": "examples/editorial-site/index.html"

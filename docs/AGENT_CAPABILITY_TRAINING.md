@@ -1,16 +1,18 @@
 # 工程 Agent 現行訓練主檔
 
-2026-12-06 更新。每次說「繼續訓練」，先讀這裡，再開啟本輪任務書。已確認的架構採八個工程角色、十五項核心技能、十個工作目錄與跨角色任務書。
+2026-12-08 更新。每次說「繼續訓練」，先讀這裡，再開啟本輪任務書。已確認的架構採八個工程角色、十五項核心技能、十個工作目錄與跨角色任務書。
 
 ## 目前工作
 
-下一題是 [SQL 3.1.2 結構化查詢語言](training/任務書/sql-language-semantics.md)。開發者沿用已驗的範例庫，核對原教材，挑一個會改變查詢結果的語意差異。QA 換連線，以自己設計的邊界資料覆驗。PM 先分估製作、修復與驗收等待。
+下一題是 [SQL 3.2.1 Insert 語法](training/任務書/sql-insert.md)。開發者核讀原教材，選一項網站新增資料的行為，預測初次、重複及失敗結果，再以 SQL Server 專用測試庫實作。QA 換連線驗原列與新列，架構師按需要核對完整鍵。
 
 ## 接案與改期
 
 使用者於 12 月 1 日確認的三段訓練已完成。今後接新站時先問首版成果、期限與可用人時。由 PM 自查工程實證、估算工程與 QA 的時間、寫清延後範圍。需求改版即替換原任務與驗收，再由另一位從主檔接手。[網站交付入口](WEBSITE_BOOKING_DELIVERY.md) · [範圍規劃](../.agents/skills/project-scope/SKILL.md)
 
 ## 最近完成的交接
+
+[SQL 3.1.2 結構化查詢語言](training/任務書/sql-language-semantics.md)完成。未售商品報表在 SQL Server 的六組開發測例及七組獨立 QA 測例通過。明細多一筆 NULL 時仍保留真正未售的商品，原範例庫 31 表內容指紋一致。本章達 L3。[報表與重跑指引](../.agents/skills/implement-feature/references/sql-unmatched-rows.md)
 
 [SQL 3.1.1 建立範例資料庫](training/任務書/sql-demo-db.md)完成。開發及獨立 QA 在兩個 SQL Server 空庫重建 31 表、471 筆，QA 逐值核對通過。已重現批次輸入回報成功但實際零表的故障，改為讀取完整批次檔並核對提交後回執。已驗誤選目標、重跑保留及交易回復，本章達 L4。[日後重建的操作指引](../.agents/skills/implement-feature/references/sql-server-demo-bootstrap.md)
 

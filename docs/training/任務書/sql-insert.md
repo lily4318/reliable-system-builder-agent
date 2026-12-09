@@ -59,3 +59,114 @@ GO
 第二連線唯讀驗收（先核 DB_NAME）：SELECT EventId,SourceId,Label FROM dbo.Roster ORDER BY EventId,SourceId; 預期精確四列 (1,10,original),(1,20,new),(2,10,cross-event),(2,20,other)。核主鍵兩欄及順序（sys.index_columns/sys.indexes），確認 EventId=3 零列。原列不得被 changed 覆寫。負例：來源重複完整鍵應拒絕而非任意取一；此例來源暫存 PK 守門，尚未執行該負例。並行 NOT EXISTS 可能競爭，不能宣稱無錯冪等；需另驗鎖/隔離與唯一鍵衝突處理。IDENTITY_INSERT 不在本切片。
 
 狀態：CANDIDATE_CODE_UNEXECUTED；L0 不變；獨立 QA、原生測試、教材全文、陌生遷移均待驗。下一步：取得原教材及授權 LocalDB 或確認零額外費用的 CI runner，再執行本腳本與第二連線，B 覆驗。若仍受阻，依 TD-005-R2 選其他可獨立訓練切片，不重複空檢測。
+
+
+## RSB-B-002｜修正版候選（2026-12-09；取代前版執行方式，歷史保留）
+SOURCE_SHA: da1a59c49cfd74bb88cf743153c90d34f98f1b87
+本輪依 B 的靜態缺陷修正，拆成四個 sqlcmd 檔案；每個以獨立程序執行，指定已授權隔離空庫 RSB_SQL321，使用 -b -V 11 -i，任何非零退出即停止。禁止在正式庫執行。未取得原教材完整內容及原生環境，以下僅候選，非已驗。不要重跑初始化；若結果未知，先唯讀對帳。
+
+### 01-init.sql
+```sql
+:ON ERROR EXIT
+SET XACT_ABORT ON;
+IF DB_NAME() <> N'RSB_SQL321' OR EXISTS (SELECT 1 FROM sys.objects WHERE is_ms_shipped=0)
+ THROW 51321,'Dedicated empty database required',1;
+BEGIN TRAN;
+CREATE TABLE dbo.Roster(EventId int NOT NULL, SourceId int NOT NULL,
+ Label nvarchar(40) NOT NULL CHECK(LEN(Label)>0), PRIMARY KEY(EventId,SourceId));
+INSERT dbo.Roster VALUES(1,10,N'original'),(2,20,N'other');
+COMMIT;
+GO
+```
+
+### 02-import.sql（首次及提交後新程序重跑）
+```sql
+:ON ERROR EXIT
+SET NOCOUNT ON;
+SET XACT_ABORT ON;
+IF DB_NAME() <> N'RSB_SQL321' THROW 51321,'Wrong database',1;
+DECLARE @expected int = $(Expected);
+CREATE TABLE #Source(EventId int NOT NULL, SourceId int NOT NULL,
+ Label nvarchar(40) NOT NULL, PRIMARY KEY(EventId,SourceId));
+INSERT #Source VALUES(1,10,N'changed'),(1,20,N'new'),(2,10,N'cross-event');
+BEGIN TRAN;
+INSERT dbo.Roster(EventId,SourceId,Label)
+ SELECT s.EventId,s.SourceId,s.Label FROM #Source s
+ WHERE NOT EXISTS(SELECT 1 FROM dbo.Roster r WHERE r.EventId=s.EventId AND r.SourceId=s.SourceId);
+IF @@ROWCOUNT <> @expected THROW 51322,'Unexpected insert count',1;
+COMMIT;
+IF @@TRANCOUNT <> 0 THROW 51323,'Open transaction',1;
+GO
+```
+
+### 03-negative.sql
+```sql
+:ON ERROR EXIT
+SET XACT_ABORT ON;
+IF DB_NAME() <> N'RSB_SQL321' THROW 51321,'Wrong database',1;
+BEGIN TRY
+ BEGIN TRAN;
+ INSERT dbo.Roster VALUES(3,30,N'valid');
+ IF @@ROWCOUNT <> 1 THROW 51324,'First statement failed',1;
+ INSERT dbo.Roster VALUES(3,31,N'');
+ COMMIT;
+ THROW 51325,'Expected CHECK failure',1;
+END TRY
+BEGIN CATCH
+ IF XACT_STATE() <> 0 ROLLBACK;
+ IF ERROR_NUMBER() <> 547 THROW;
+END CATCH;
+IF @@TRANCOUNT <> 0 OR EXISTS(SELECT 1 FROM dbo.Roster WHERE EventId=3)
+ THROW 51326,'Rollback failed',1;
+CREATE TABLE #Duplicate(EventId int NOT NULL,SourceId int NOT NULL,PRIMARY KEY(EventId,SourceId));
+INSERT #Duplicate VALUES(1,10);
+BEGIN TRY
+ INSERT #Duplicate VALUES(1,10);
+ THROW 51327,'Expected duplicate failure',1;
+END TRY
+BEGIN CATCH
+ IF ERROR_NUMBER() NOT IN (2601,2627) THROW;
+END CATCH;
+IF (SELECT COUNT(*) FROM #Duplicate) <> 1 THROW 51328,'Duplicate guard failed',1;
+GO
+```
+
+### 04-verify.sql（另開唯讀連線）
+```sql
+:ON ERROR EXIT
+IF DB_NAME() <> N'RSB_SQL321' THROW 51321,'Wrong database',1;
+DECLARE @Expected TABLE(EventId int,SourceId int,Label nvarchar(40));
+INSERT @Expected VALUES(1,10,N'original'),(1,20,N'new'),(2,10,N'cross-event'),(2,20,N'other');
+IF (SELECT COUNT(*) FROM dbo.Roster) <> 4
+ OR EXISTS(SELECT EventId,SourceId,Label FROM dbo.Roster EXCEPT SELECT EventId,SourceId,Label FROM @Expected)
+ OR EXISTS(SELECT EventId,SourceId,Label FROM @Expected EXCEPT SELECT EventId,SourceId,Label FROM dbo.Roster)
+ THROW 51329,'Exact rows differ',1;
+DECLARE @Keys TABLE(Ordinal int,ColumnName sysname);
+INSERT @Keys SELECT ic.key_ordinal,c.name FROM sys.indexes i
+ JOIN sys.index_columns ic ON ic.object_id=i.object_id AND ic.index_id=i.index_id
+ JOIN sys.columns c ON c.object_id=ic.object_id AND c.column_id=ic.column_id
+ WHERE i.object_id=OBJECT_ID(N'dbo.Roster') AND i.is_primary_key=1 AND ic.key_ordinal>0;
+IF (SELECT COUNT(*) FROM @Keys)<>2
+ OR NOT EXISTS(SELECT 1 FROM @Keys WHERE Ordinal=1 AND ColumnName=N'EventId')
+ OR NOT EXISTS(SELECT 1 FROM @Keys WHERE Ordinal=2 AND ColumnName=N'SourceId')
+ THROW 51330,'Primary key differs',1;
+SELECT N'PASS' AS ExactRowsAndKey;
+GO
+```
+
+### 機器執行順序（PowerShell；已授權 Windows LocalDB 才執行）
+```powershell
+$server = '(localdb)\MSSQLLocalDB'
+function Invoke-Case($file, $expected) {
+  $argsSql = @('-S',$server,'-E','-d','RSB_SQL321','-b','-V','11','-i',$file)
+  if ($null -ne $expected) { $argsSql += @('-v',"Expected=$expected") }
+  & sqlcmd @argsSql
+  if ($LASTEXITCODE -ne 0) { throw "Failed: $file ($LASTEXITCODE)" }
+}
+Invoke-Case '01-init.sql' $null
+Invoke-Case '02-import.sql' 2
+Invoke-Case '02-import.sql' 0
+Invoke-Case '03-negative.sql' $null
+Invoke-Case '04-verify.sql' $null
+```
+每次呼叫新程序；第二次 import 在首次 commit 後執行。負例先成功寫入再獨立 statement 失敗；最後新連線雙向集合與筆數及 PK 順序斷言。來源重複鍵負例獨立於業務表；尚未驗完整匯入入口的拒絕傳遞。單寫入者限定；並行、未知提交、IDENTITY_INSERT、陌生遷移與獨立 QA 仍待驗。L0 不變。下一輪不重寫此候選；先查零額外費用原生環境，若無可用路徑依 TD-005-R2 轉可實測切片。B 保留 issue open，待實測覆驗。

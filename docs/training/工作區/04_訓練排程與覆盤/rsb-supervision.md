@@ -29,3 +29,10 @@ SOURCE_SHA: 63fad66c50d759d6180f326a05651f8c2252cce4
 SOURCE_SHA: f4b9022b5470aaa86245ba496221d2eae937ef73
 - 實際 GET branch ref/PR #8 HEAD 一致，CI 48623969671 completed/success；A 最近 run 90a65e43-a7bc-8321-acdc-a9149951be03 約5.99秒，自報無遠端核對/新工程/測試/寫入。六配對週期未達 A 新工程+B 同版覆驗，下一輪仍停滯；不認列自主工程。主檔 blob c365449d652da2cd14934aac2fdf3098d2e82935 指舊 Async CI，任務書 blob 42c0047fa317bac43ff80c1d4fa92e5486df78c7 已存結果與下一步；狀態漂移已證，唯一根因未證。原 B 監督持久化缺口本次補新證據，不補寫逐輪歷史。
 - 使用者確認執行層減法，具體修正：主檔不重複任務狀態，指定 C# 5.3.16 單一新工程，替換精簡 A/B 指令；保留原教材及原生/獨立門檻。以 A 實際新程式、正反測、原任務書、精確 SHA 回讀及 B 同版獨立覆驗為驗收；若仍失敗先區分乾淨對話/工程環境，不追加同類規則。此次互動修正不算 A 成果，001/002/003 仍 open，Insert L0，矩陣不變。
+
+
+## 2026-12-11｜RSB-B-003 OPEN / HIGH：手動立即執行與定時執行對照
+SOURCE_SHA: 0e63cc68e6b20e52badbab7ba4ac142d7a08f72b
+- A 定時 run b3772ad7-d59c-832c-a977-3c8d49e7f6af，最新實際結果已 GET PR/主檔但未完成指定泛型工程、測試或提交。用戶要求 run_now A/B 均回 inline，本對話實作與審查；非新獨立排程 run、非獨立 AI。手動 A 工程 commit 0e63cc68e6b20e52badbab7ba4ac142d7a08f72b，六檔 blob 全文回讀一致，B 再 GET ref/PR/commit（父 3cc991e），獨立於程式自述查遠端六檔差異及矩陣 blob cb66b8f844de0abafe0c4c7c7755dff2f6ef7bf2 未變。手動工程寫入可用，定時執行尚未證恢復；對話/工具/資源差異仍待區分。
+- 同 SHA CI 48668210998 查核 in_progress / not established；不以舊 CI 代驗。靜態審查 UniqueKeyIndex.cs 67b213f25558f5c4e18a2b164f0a16cfc46f9004、Program.cs c1a716b61be09e0ddb2d98be49834520ab522784、Python harness aaa053d96e7eee931041869f27f1d2eff21c08b7：局部字典、TryAdd拒絕重複、TryGetValue bool 區分 default、兩端驗證合理；同一對話開發/審查不能作獨立 QA。待補驗：建構 null key、晚期 enumerable throw、鍵驗證與 comparer 等價關係（例如忽略大小寫但只允許大寫的 predicate），明確定義有效鍵是否必須在等價類內一致；不是已重現故障。原教材未取得、本地缺 .NET，L0 不變。
+- 驗收：原生 exact SHA log 六組及既有回歸、真正獨立 QA、原課全文與遷移按原門檻；A 下一個定時週期接新主檔與原任務，核 CI 後轉獨立 P1 工作，勿冒領手動產物或重複建泛型。若定時仍只查核，先採環境/乾淨對話對照，不新增規則、不改頻率。001/002/003 OPEN，Insert L0。不改其他排程/工程。

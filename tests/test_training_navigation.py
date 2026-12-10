@@ -19,6 +19,30 @@ def local_targets(page, markdown):
             yield (page.parent / unquote(url.path)).resolve()
 
 
+def current_brief_groups(manual):
+    sections = re.findall(r"^## 目前工作\s*\n(.*?)(?=^## |\Z)", manual, re.M | re.S)
+    if len(sections) != 1:
+        raise ValueError("one canonical current-work section required")
+    section = sections[0]
+    headings = ("優先工程交接", "後續選題", "暫緩／受阻任務")
+    groups = {}
+    for heading in headings:
+        matches = re.findall(r"^### " + re.escape(heading) + r"\s*\n(.*?)(?=^### |\Z)",
+                             section, re.M | re.S)
+        if len(matches) != 1:
+            raise ValueError("missing or duplicate heading: " + heading)
+        groups[heading] = [p for p in local_targets(MASTER, matches[0]) if p.is_relative_to(BRIEFS)]
+    primary = groups[headings[0]]
+    blocked = groups[headings[2]]
+    all_briefs = [p for p in local_targets(MASTER, section) if p.is_relative_to(BRIEFS)]
+    declared = primary + blocked
+    if len(primary) != 1 or groups[headings[1]] or len(declared) != len(set(declared)):
+        raise ValueError("one primary and distinct blocked briefs required")
+    if sorted(all_briefs) != sorted(declared):
+        raise ValueError("unclassified brief")
+    return declared
+
+
 class TrainingNavigationTests(unittest.TestCase):
     def test_both_entrances_open_the_canonical_training_manual(self):
         for filename in ("START_HERE.md", "AGENTS.md"):
@@ -27,19 +51,28 @@ class TrainingNavigationTests(unittest.TestCase):
                 first_link = next(local_targets(page, page.read_text(encoding="utf-8")))
                 self.assertEqual(first_link, MASTER)
 
-    def test_current_work_points_to_one_existing_brief(self):
+    def test_current_work_points_to_classified_existing_briefs(self):
         manual = MASTER.read_text(encoding="utf-8")
-        current_sections = re.findall(
-            r"^## 目前工作\s*\n(.*?)(?=^## |\Z)", manual, re.M | re.S
-        )
-        self.assertEqual(len(current_sections), 1)
-        briefs = {path for path in local_targets(MASTER, current_sections[0])
-                  if path.is_relative_to(BRIEFS)}
-        self.assertEqual(len(briefs), 1)
-        brief = briefs.pop()
-        self.assertTrue(brief.is_file())
-        for target in local_targets(brief, brief.read_text(encoding="utf-8")):
-            self.assertTrue(target.exists(), target)
+        briefs = current_brief_groups(manual)
+        for brief in briefs:
+            self.assertTrue(brief.is_file(), brief)
+            for target in local_targets(brief, brief.read_text(encoding="utf-8")):
+                self.assertTrue(target.exists(), target)
+        self.assertTrue(all(target.exists() for target in local_targets(
+            MASTER, re.findall(r"^## 目前工作\s*\n(.*?)(?=^## |\Z)", manual, re.M | re.S)[0])))
+
+    def test_current_work_rejects_ambiguous_or_unclassified_briefs(self):
+        primary = "[A](training/任務書/a.md)"
+        blocked = "[B](training/任務書/b.md)"
+        sample = ("## 目前工作\n### 優先工程交接\n" + primary +
+                  "\n### 後續選題\nChoose by evidence.\n### 暫緩／受阻任務\n" + blocked + "\n")
+        self.assertEqual(len(current_brief_groups(sample)), 2)
+        for invalid in (sample.replace(primary, ""), sample.replace(primary, primary + " " + blocked),
+                        sample.replace(blocked, primary), sample.replace("Choose by evidence.", blocked),
+                        sample + "## 目前工作\nDuplicate", sample.replace("### 後續選題", "### 其他")):
+            with self.subTest(invalid=invalid):
+                with self.assertRaises(ValueError):
+                    current_brief_groups(invalid)
 
     def test_ten_work_areas_are_reachable_and_point_to_existing_sources(self):
         areas = sorted(path for path in WORKSPACE.iterdir() if path.is_dir())

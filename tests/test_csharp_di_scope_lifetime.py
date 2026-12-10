@@ -9,7 +9,22 @@ import unittest
 
 FIXTURE = Path(__file__).resolve().parent / "fixtures" / "csharp-di-lifetime"
 
+def matching_sdk_major(sdks, runtimes):
+    return next((m for m in (10, 9) if re.search(rf"^{m}\.", sdks, re.M)
+                 and re.search(rf"^Microsoft\.AspNetCore\.App {m}\.", runtimes, re.M)), None)
+
+
 class CSharpScopeLifetimeTests(unittest.TestCase):
+    def test_sdk_detection_requires_matching_aspnet_runtime(self):
+        sdks = "9.0.200 [/sdk]\n10.0.100 [/sdk]\n"
+        runtimes = "Microsoft.AspNetCore.App 9.0.3 [/shared]\nMicrosoft.AspNetCore.App 10.0.0 [/shared]\n"
+        self.assertEqual(matching_sdk_major(sdks, runtimes), 10)
+        self.assertEqual(matching_sdk_major(sdks, runtimes.splitlines()[0]), 9)
+        self.assertIsNone(matching_sdk_major("10.0.100 [/sdk]", runtimes.splitlines()[0]))
+        self.assertIsNone(matching_sdk_major(sdks, "Microsoft.NETCore.App 10.0.0 [/shared]"))
+        self.assertIsNone(matching_sdk_major("100.0.1 [/sdk]", runtimes))
+        self.assertIsNone(matching_sdk_major(sdks, "MicrosoftXAspNetCoreXApp 10.0.0 [/shared]"))
+
     def test_native_async_scope_lifetime(self):
         dotnet = shutil.which("dotnet")
         if not dotnet:
@@ -18,8 +33,7 @@ class CSharpScopeLifetimeTests(unittest.TestCase):
             self.skipTest("Native .NET SDK not available")
         sdks = subprocess.check_output([dotnet, "--list-sdks"], text=True, timeout=20)
         runtimes = subprocess.check_output([dotnet, "--list-runtimes"], text=True, timeout=20)
-        major = next((m for m in (10, 9) if re.search(rf"^{m}\\.", sdks, re.M)
-                      and re.search(rf"^Microsoft\\.AspNetCore\\.App {m}\\.", runtimes, re.M)), None)
+        major = matching_sdk_major(sdks, runtimes)
         if major is None:
             if os.environ.get("GITHUB_ACTIONS") == "true":
                 self.fail("Matching .NET SDK/runtime required")

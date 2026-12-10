@@ -11,3 +11,8 @@
 - Program.cs：六組檢查，正常完成前已釋放；fault 確切例外及釋放；預取消不配置；進行中取消釋放；並行兩個 scope 及報表遷移；後續預約可執行且 6 scope 均恰一次釋放。
 - tests/test_csharp_di_scope_lifetime.py：用真 .NET 9/10 編譯、執行、機器核對輸出。無 NuGet 外部套件，離線空來源，CI 無 SDK 必須 fail；本機無 SDK 不稱測過。交 GitHub 既有 agent-ci.yml 的 unittest discover；待 exact SHA、原始 DOTNET-DI-LIFETIME-PASS、回歸及 B 覆驗。此時均未執行，不認列通過。真 DB、HTTP、外部通知、未知提交、真使用者資料、獨立 AI 或盲測不在範圍。
 - 原生環境及原教材雙證齊、獨立覆驗後才按 TD-004 認列成熟度。本次僅補官方來源支持的工程能力，不代替原課。
+
+
+## 2026-12-10｜原生驗收失敗與修正候選
+- CI 48572397355 / job 149243682725（原工程 2c60060fc9d4b8be2f184aeff6ff5adb43451611）原始日誌：617 tests、2 failures；test_native_async_scope_lifetime 在 SDK/runtime 偵測失敗，尚未進入 C# 編譯；test_current_work_points_to_one_existing_brief 2 != 1。實查 Python raw regex 過度跳脫，受控字串重現 old False/False、fixed True/True；改同現有 interface 測試的 literal dot 匹配並新增 6 個判斷斷言（配對、回退、不配對、錯 runtime、錯版本、假名稱）。CI 無原生 SDK 仍 fail；六組原生工程驗收完全保留，尚待新 SHA 實際執行。
+- 原主檔分為唯一優先工程交接、後續選題、暫緩／受阻任務；導航測試強制分類、唯一優先、受阻不重複、所有任務書及其連結存在，新增不合格分類反例。不把文件調整當專業能力提升。

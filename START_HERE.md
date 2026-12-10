@@ -1,6 +1,6 @@
 # START HERE｜網址＋一句任務啟動
 
-**要訓練、改善、更新需求或繼續訓練這個 Agent，先讀[唯一訓練主檔](docs/AGENT_CAPABILITY_TRAINING.md)。** 從「目前工作」進入當輪任務書，再讀[穩定準則](docs/training/CORE_TRAINING_PRINCIPLES.md)、[共同規則](AGENTS.md)與所需的有效決策。從 GitHub 開工使用[訓練分支入口](https://github.com/lily4318/reliable-system-builder-agent/blob/candidate-skill-team-integration-20261114/START_HERE.md)的現行版本。只要說「繼續訓練」即可。
+**訓練、改善或接續本 Agent：使用[現行訓練版本入口](https://github.com/lily4318/reliable-system-builder-agent/issues/9)。** AI 從該入口核對已授權 branch/HEAD，讀[唯一訓練主檔](docs/AGENT_CAPABILITY_TRAINING.md)、[核心手冊](docs/training/CORE_TRAINING_PRINCIPLES.md)與[共同規則](AGENTS.md)，從「目前工作」接續任務書。只要說「繼續訓練」，不必記住 PR 編號。
 
 面向實際專案的工程工作先讀適用版本的 `release/current_release.yaml`、`AGENTS.md`、`config/agent-policy.yaml`、`docs/ARCHITECTURE.md` 及原案正式來源。正式發布狀態在 main 核對。
 
@@ -13,11 +13,11 @@
 
 開工先實讀當前有效主檔與決策（外部專案另讀原正式規格），核目標、授權、來源版本、已完成與阻礙；依 catalog 讀必要角色及 SKILL，依風險查 1–3 相關 EP 或明示無相符案例。給最少必要的讀取、採用或不適用及下一可驗成果證據。未證工具實際存在及可達性前不得承諾操作；個別阻礙只停相關工作，沿 PM 原兩次無新進展停點，不重建任務池。 私人工作台有授權才用；無私人位置則如實回報未持久化。R2 專業訓練不受首版餘驗收阻塞。明示回饋分類後存原權責位置、回讀，不另建主檔。
 
-每次重要討論後依 TD-002 增量保存決策紀錄，區分討論、建議、確認、實作與實際驗收；深入分析可保存 docs/training/reviews/ 並提供索引。更新原主檔及相關原檔，寫前確認 head/blob，寫後讀回及核對 exact CI；失敗明確回報，不另建訓練主檔。
+重要對話依 TD-002 更新核心手冊中有效共識及原任務、技能或證據；同義合併、失效替換，歷史決策只按需追溯。寫前核對授權與 head/blob，寫後回讀；不另建管理檔。
 
 ## 新版預設入口
 
-在目前 Draft PR #8 的候選版本，首次使用直接採用[網站與預約交付](docs/WEBSITE_BOOKING_DELIVERY.md)。可說「做網站」「接預約」「繼續」或「逐步查看」。Agent 由此讀已確認規格與目前進度，先做當前可執行且已授權的步驟。需要本人操作時只給當下可驗步驟。
+在現行已授權訓練候選版本，首次使用直接採用[網站與預約交付](docs/WEBSITE_BOOKING_DELIVERY.md)。可說「做網站」「接預約」「繼續」或「逐步查看」。Agent 由此讀已確認規格與目前進度，先做當前可執行且已授權的步驟。需要本人操作時只給當下可驗步驟。
 
 新專案可在已授權的私人位置使用 `python -m src.delivery_routes init --workspace <新路徑> --label <專案名稱>` 一次準備工作台、任務與學習紀錄。已知專案沿原記錄接續。只有原專案 repo 可用時沿用 REPO_NATIVE。正式發布狀態以 `release/current_release.yaml` 為準。
 

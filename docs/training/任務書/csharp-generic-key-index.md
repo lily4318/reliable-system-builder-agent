@@ -9,4 +9,5 @@
 - tests/fixtures/csharp-generic-key-index/UniqueKeyIndex.cs：泛型鍵值、明確 comparer、兩端驗證、建構失敗不回傳物件、TryGet presence。
 - tests/fixtures/csharp-generic-key-index/Program.cs：六組正反測（缺鍵/0、重複拒絕、大小寫比較器、非法/空輸入、來源集合變動與空集合、整數鍵與 null 值轉用）。
 - tests/test_csharp_generic_key_index.py：沿已驗 SDK/runtime helper，offline restore/build/run；CI 缺 SDK fail，本地缺 SDK skip。實際本對話環境未找到 dotnet/csc/mono，原生測試交既有 CI，未執行不報通過。預期 DOTNET-GENERIC-KEY-INDEX-PASS 與六組輸出。開發測例不是獨立 QA。
-- 下一步：查本工程 exact SHA CI 原始 log，失敗修復；B 檢查版本、比較器契約/重複與缺鍵正反測、獨立測例與教材限制；原課未取得維持 L0。其他獨立工作可並行接續 P1 資料庫主鍵/型別或可取得的 C# 單元。不可重複把舊 Async 綠燈當新成果。
+- 2026-12-11 真實 CI [48668210998](https://github.com/lily4318/reliable-system-builder-agent/actions/runs/48668210998)，job 149586920924，commit 0e63cc68e6b20e52badbab7ba4ac142d7a08f72b：原生日誌 DOTNET-GENERIC-KEY-INDEX-PASS net10.0 six assertion groups；測項 ok；全回歸 622 tests、job success。手動工程成果，非 A 無人值守執行，也非獨立 QA；原課 L0 不變。
+- 下一步：B 按需對同版比較器契約、重複鍵、缺鍵、教材限制作獨立覆驗。A 不重做此已驗工程，直接選 P1 其他未完成且可行的專業切片；原任務保留待驗。

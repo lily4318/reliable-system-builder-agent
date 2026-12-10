@@ -1,6 +1,6 @@
 # AGENTS.md｜共同規則
 
-訓練、改善、討論或接續本 Agent 時，第一份讀[唯一訓練主檔](docs/AGENT_CAPABILITY_TRAINING.md)。從「目前工作」讀當輪任務書，按需核對原 Draft PR #8 的現行版本、有效決策和專業技能。其他專案依 START_HERE.md、release/current_release.yaml、config/agent-policy.yaml 及原案正式來源開工。
+訓練、改善、討論或接續本 Agent：先由[現行訓練版本入口](https://github.com/lily4318/reliable-system-builder-agent/issues/9)取得已授權候選 branch，核對 HEAD；從該版本讀[唯一訓練主檔](docs/AGENT_CAPABILITY_TRAINING.md)與[核心手冊](docs/training/CORE_TRAINING_PRINCIPLES.md)，再開當輪任務書與適用技能。不要把歷史 PR、固定題目或聊天摘要當現行來源。其他專案依 START_HERE.md、release/current_release.yaml、config/agent-policy.yaml 及原案正式來源開工。
 
 ## 新版預設工作路線
 
@@ -8,7 +8,7 @@
 
 ## 核心訓練準則（每次必讀）
 
-讀完主檔後必讀[穩定的訓練準則](docs/training/CORE_TRAINING_PRINCIPLES.md)。主檔保存已確認需求、完整架構、進度、阻礙及唯一的當前工作。期限或範圍調整時同輪替換受影響的條文、原任務及驗收，再由下一位角色從入口回讀。
+[核心手冊](docs/training/CORE_TRAINING_PRINCIPLES.md)是現行目標、有效共識與共通學習記憶；主檔只導航當前任務和訓練路線。各資料只在原權責位置更新。已讀同一 blob 可重用；歷史決策及非本次技能不逐輪重讀。
 
 ## 執行模式與工作空間（TD-001，適用所有八角色與十五核心技能）
 
@@ -31,7 +31,7 @@
 - 在 PRIVATE_WORKBENCH 模式，用 src.team_workbench 的私人工作區 context 讀實際產物、對應來源、適用經驗；只在另行同意且有存取權的本機私人位置保存，不把公開 repo 當成個人記憶庫。
 - P1-1 任務導向學習：在已獲授權且已初始化的私人工作區，先依 docs/TEAM_WORKBENCH.md 明確執行一次 src.workbench_learning setup（原 SQLite 原地增量、兩個公開合成工程案例；不自動建立私人工作區）。每項新任務或續作先提供 task ID、技能及具體技術/風險詞，用 workbench_learning context 選擇性讀取案例與必要產物；檢查適用條件、來源和未決，不用舊全文傾倒取代正式來源。NEEDS_PREREQUISITES 或 NEEDS_FULL_READ 須先補讀。
 - 在 PRIVATE_WORKBENCH 模式，架構、實作、除錯、QA 及學習技能完成實際判斷時，以 workbench_learning cite 記錄相關案例 ID、task/session、採用或不適用原因及實測/產物證據。檢索命中不等於採用，引用是操作者聲明，不是系統獨立證明。遇測試失敗、修復、QA 退件、需求修正或偏好事件，主動呼叫 feedback 保存候選記憶及證據，不將一次性決策或推測當長期偏好；使用既有 remember/resolve 人審流程，不自動升格。以 history 回讀本任務跨 session 紀錄；搜尋是詞彙匹配，未啟用模型語意檢索或自動事件監聽。
-- Agent 自身訓練以 docs/AGENT_CAPABILITY_TRAINING.md 頂部最新主檔、docs/training/DECISION_LOG.md 相關有效決策及實際 PR/CI 為接續入口；歷史段落與未核准建議不是現行指令。每次重要討論依 TD-002 增量保存問題、分析、選項、理由、使用者決策、影響、未決與來源；必要深入分析可存 training/reviews/ 並索引。區分討論、建議、確認、實作、驗收，寫入原檔後回讀；不另建主檔。
+- Agent 訓練依核心手冊、主檔和當前任務的現行內容接續。TD-002 的重要討論只保存新增且有價值的共識或實證：更新核心手冊的有效記憶或原任務、技能、案例，去重、整合與取代失效內容；歷史 DECISION_LOG.md 及 reviews/ 僅按需追溯。區分建議、確認、實作與驗收，寫後回讀；不另建主檔。
 - 工作主要順序：需求訪談 → 確認規格 → 架構 → 工作包 → 程式與功能測試 → QA／必要安全與 SRE → 經驗整理。可依任務跳過不適用技能，不能跳過必要依賴與權限。
 - 技能應實際產出規格、可執行程式、測試或修復，而不只寫完成報告。PRIVATE_WORKBENCH 的 handoff 登錄產物文字及來源；修改上游會使相關下游產物過期。context 的 current 僅表示工作區依賴一致，不證明正式核准或外部 SHA。
 - 只記明確偏好或有證據的經驗；假設標 candidate。distill 預覽相同 topic 的重複／衝突，使用者確認後才 resolve，保留歷史。不可憑記憶覆蓋有效研究規則、權限或安全。
@@ -95,7 +95,7 @@
 
 ## 最高優先守門
 1. 使用者最新明確決策優先；需依原專案正式來源與最新核准狀態執行。
-2. 永遠核實 GitHub main SHA、原始碼、Actions、遠端版本／部署與實際權限，不依聊天快取聲稱已驗證。
+2. 核實目標 branch/HEAD、原始碼、Actions、遠端版本／部署與實際權限；涉及正式版才核實 main，不依聊天快取聲稱已驗證。
 3. 只在使用者明確授權的 repo 和資料範圍增量寫入；不得修改研究原始證據、正式 Sheet 或其他系統。
 4. GET 429/503 可受限重試；POST 結果不明先唯讀對帳，不自動重送。
 5. 程式編寫、CI、HEAD 同步、版本化部署、UI UAT、正式營運分開驗證。

@@ -777,7 +777,7 @@
       ],
       "maturity": 0,
       "evidence": {},
-      "next_action": "原Markdown/SQL 15983字元、44圖/共用embed/原範例庫未取；GROUP BY/HAVING/COUNT/AVG/SUM與分母粒度實測，其他範例待驗。L0。",
+      "next_action": "原Markdown/SQL 15983字元、44圖/共用embed/原範例庫未取；GROUP BY/HAVING/COUNT/AVG/SUM與分母粒度實測，其他範例待驗。L0。；2026-12-11 手動 A inline 完成獨立 SQLite keyset 分頁，原教材仍 L0；見原任務書 sql-select-keyset-page.md，待 B 獨立覆驗/CI，不代 T-SQL。",
       "adoption": "UNDECIDED",
       "adoption_reason": null
     },

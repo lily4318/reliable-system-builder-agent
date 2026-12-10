@@ -14,9 +14,11 @@
 
 ### 優先工程交接
 
-[C# 5.3.16 泛型：型別安全唯一鍵索引](training/任務書/csharp-generic-key-index.md)。依該任務書新狀態接續；已驗不重做，待 B 獨立覆驗不阻下一個可行專業切片。
+[SQL 3.2.4 Select：固定範圍鍵集分頁](training/任務書/sql-select-keyset-page.md)。原任務保存本地 SQLite 實證；待 CI/B 不阻其他可行工作。
 
 ### 後續選題
+
+C# 泛型工程已完成原生 CI，仍待獨立覆驗與原教材；原任務見工程成果索引。
 
 P1 兩軌依真實前置、可得原教材與執行環境、下游解鎖和建站價值選擇下一未完成工作。可接資料庫主鍵/型別、Select、C# 核心或 MVC；不固定題目，不以補充教材代原課。
 
@@ -36,6 +38,7 @@ A 做工程，B 只對新證據或問題獨立覆驗；[監督覆盤](training/�
 
 ## 工程成果索引（按需）
 
+- [C# 泛型](training/任務書/csharp-generic-key-index.md)。
 - [C# DI](training/任務書/csharp-di-lifetime.md)、[SQL 結構化查詢](training/任務書/sql-language-semantics.md)、[SQL 範例資料庫](training/任務書/sql-demo-db.md)。
 - [MVC 專案範本](training/任務書/mvc-project-template.md)、[C# Interface](training/任務書/csharp-interface.md)、[教材摘要](training/任務書/curriculum-summary.md)。
 - [網站交付與改期](training/任務書/website-scope-handoff.md)、[十五技能比對](training/reviews/2026-12-04-skill-package-comparison.md)、[工程知識](../knowledge/ENGINEERING_PATTERNS.md)。

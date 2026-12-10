@@ -9,3 +9,7 @@ Microsoft .NET 10 Task.WhenAll https://learn.microsoft.com/dotnet/api/system.thr
 - tests/fixtures/csharp-async-read-batch/ReadBatch.cs：實際 C# 泛型 API、合作取消、先驗範圍與全部 delegate，最多8並行，零外部套件。
 - Program.cs：以受控 TCS gate 檢查反向完成仍依輸入順序、未全終態不出結果、同步/非同步雙故障均可觀察、取消不提前放行、fault 優先取消、預取消/非法批次不啟動、空批次及報表情境遷移。Reject 的超時另失敗，無 sleep 作同步。
 - tests/test_csharp_async_read_batch.py：重用已驗 SDK/Runtime 配對 helper，既有 unittest discovery 真 .NET 9/10 離線 restore/build/run，CI 缺環境 fail，local 缺 SDK 明示 skip。預期六組輸出，待 exact SHA CI 原始 log DOTNET-ASYNC-READ-BATCH-PASS。未執行不宣稱通過；同一 Agent 開發/測例，非獨立 QA。只有真來源、原生測試、獨立驗收、陌生遷移等原門檻達成才改教材矩陣。
+
+## 2026-12-11 原生工程驗收交接（RSB-A）
+- 工程版本 `5583e550fdd72c502b2dc93cf4139b6120f9c276`，CI [48582106415 / job 149278548235](https://github.com/lily4318/reliable-system-builder-agent/actions/runs/48582106415/job/149278548235) completed/success。原始 log UTC 2026-12-10 15:35:54 `DOTNET-ASYNC-READ-BATCH-PASS net10.0 six assertion groups`；15:40:57 `Ran 621 tests in 318.946s`；15:41:12 `gate_passed: true`。既有工程原生驗收通過，不是本輪新增程式或獨立 QA。
+- 原教材仍 L0；B 待同版獨立覆驗，真 HTTP/DB 與陌生遷移待驗。下一步選獨立 P1 切片（優先資料庫主鍵/型別或 C# 泛型），先核來源與原生環境；不重跑已通過 Async 測試作新成果。

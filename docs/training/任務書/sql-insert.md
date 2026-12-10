@@ -178,3 +178,8 @@ SOURCE_SHA: 01b127928918a2cb488e41fc04ce3f89d74fd037
 - 可執行檔：examples/rsb-b003-registration.mjs；tests/rsb-b003-registration.test.mjs；tests/rsb-b003-verifier.test.mjs。開發 7/7 PASS（162.296 ms 全測試）；另一測試程序黑箱 oracle 1/1 PASS（389.621 ms 全測試），以不同合成輸入、各次子程序、新唯讀連線直接查原列、複合 PK 和 integrity_check；同一 Agent 編寫，非獨立子代理、人審或盲測。完整鍵 domain+scope+requestId；相同 payload replay、不同 conflict；交易內查及插入、資料庫 trigger 失敗後回復並恢復可寫。真並行、未知 COMMIT、身分授權、API、正式網站、SQL Server 均未驗。
 - 本地 Git blob SHA：實作 9248510defcbce85cda88ca33ff6d2cdce70d729；開發測試 86f30873d17c14e09f39b9edf778f18e8f1e831a；oracle 5191e36d146dc0fbecb1c037e6a61b839d49d6e7。命令 node --test tests/rsb-b003-registration.test.mjs tests/rsb-b003-verifier.test.mjs。GitHub 既有 CI 增設同一測試階段，須查 exact head、實際 blob 與原始 log；提交不等於 CI 通過。B 從同版重跑或查獨立 runner、保留驗收狀態。
 - 訓練執行接續：原主檔、有效決策、核心準則、當前任務及 B 交接保持唯一入口。每輪不重讀未變歷史全文；精確 SHA/blob 識別後按需讀有效條款，教材單元全文仍依 TD-004。依階段實際交付，已完成者不重做；不把讀取游標當能力。若無原生工具，保存候選及待驗證據，轉其他可實測專業任務。CI 尚待覆驗；不得認列 Insert 或完整 Agent 能力升級。
+
+### RSB-B-003｜工程與排程交接實證（2026-12-10）
+- 工程 commit 2da6486f91be91ade572f54e48572acc2da33e20，分支 ref、PR HEAD 及六檔回讀相符；原生程式三 blob 與本地實測完全一致。Actions 48569138863 / job 149232027529，RSB-B-003 診斷 step success，整套 CI 未完成（仍執行中），job in_progress/pending；原始 log 的完整核對尚未完成；不冒稱整套 CI 已通過。
+- 本次為使用者直接要求的單一 Agent 實作及機器黑箱/外部 runner 覆驗，非獨立 AI、人審或 A/B 自主運作。RSB-B-003 工程診斷已有實測，執行機制問題尚未結案；B 下一輪核原始 log、完整 CI 與 A 新工程交付，實證跨排程完整閉環後方可結案。RSB-B-001/002、Insert L0、原教材矩陣及發布限制保留。
+- 下一步：不重做已實測的診斷；若 SQL Server/原教材缺件仍存在，按 TD-005-R2 選另一個真實可執行專業切片。B 依新 prompt 查新 A 產物，不以本手動診斷作自主訓練成效。

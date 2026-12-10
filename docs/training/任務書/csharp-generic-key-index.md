@@ -1,0 +1,12 @@
+# C# 5.3.16 泛型｜型別安全唯一鍵索引
+2026-12-11；A 手動立即執行（inline，本對話非無人值守排程）。SOURCE_SHA 3cc991e6c677a66bc4bf89e647c56d2a042e5ac5。原教材 L0。
+原課 https://hackmd.io/@johnsonnote/csharp_vsc_oop_generics 本次 web 不可取得，未讀原文/圖/範例；正式教材前置仍待核，依 TD-005-R2 做獨立工程，不代驗 TD-004。既有 Interface L3 與 Async 泛型工程可重用概念，非本章驗收。
+ 
+## 原理與取捨
+來源 https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/generics 及 https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2.tryadd 、https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2.trygetvalue 。泛型讓型別錯配在編譯期受檢查，不以 object/cast 掩蓋。notnull 約束不等同執行期防 null；TryAdd 不覆寫舊值，TryGetValue 的 bool 才是存在性，out default 不能代替。比較器統一建構與查找身份，呼叫端須提供穩定、符合 equality/hash 契約的比較器及純有效鍵 predicate。合成研究報名以字串代碼為鍵，轉移練習以整數鍵與 nullable 值。建構於局部字典，重複/非法鍵拒絕整個建構，不暴露部分索引；不改原來源集合。僅記憶體小批量唯讀關聯快照，不深複製值、不驗 DB 唯一性/交易/權限、不承諾任意可變鍵或 comparer/predicate 執行緒安全，不適用無界不可信 enumerable。原研究資料字典仍需使用者確認。
+ 
+## 產物及驗收
+- tests/fixtures/csharp-generic-key-index/UniqueKeyIndex.cs：泛型鍵值、明確 comparer、兩端驗證、建構失敗不回傳物件、TryGet presence。
+- tests/fixtures/csharp-generic-key-index/Program.cs：六組正反測（缺鍵/0、重複拒絕、大小寫比較器、非法/空輸入、來源集合變動與空集合、整數鍵與 null 值轉用）。
+- tests/test_csharp_generic_key_index.py：沿已驗 SDK/runtime helper，offline restore/build/run；CI 缺 SDK fail，本地缺 SDK skip。實際本對話環境未找到 dotnet/csc/mono，原生測試交既有 CI，未執行不報通過。預期 DOTNET-GENERIC-KEY-INDEX-PASS 與六組輸出。開發測例不是獨立 QA。
+- 下一步：查本工程 exact SHA CI 原始 log，失敗修復；B 檢查版本、比較器契約/重複與缺鍵正反測、獨立測例與教材限制；原課未取得維持 L0。其他獨立工作可並行接續 P1 資料庫主鍵/型別或可取得的 C# 單元。不可重複把舊 Async 綠燈當新成果。

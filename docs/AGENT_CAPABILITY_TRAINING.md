@@ -16,7 +16,7 @@
 
 ### 優先工程交接
 
-1. 優先查 [C# 5.4.2 DI 非同步 scope 工程切片](training/任務書/csharp-di-lifetime.md) 的 exact SHA `2c60060fc9d4b8be2f184aeff6ff5adb43451611`、[CI 48572397355](https://github.com/lily4318/reliable-system-builder-agent/actions/runs/48572397355) 原始日誌。原始 CI 617 項中 2 項失敗（SDK 偵測誤判及舊單任務導航）；修正版本 9e2f213 CI 48575603481 原始日誌證實六組 .NET 10 DI 與導航正反測通過；619 項回歸有一項 Chromium readiness error，整套未過。先核最新同版 CI 及必要瀏覽器修復，不重做已過切片，原教材未取仍 L0。獨立覆驗未完成不得冒稱。
+[C# 5.4.1 Sync/Async 獨立讀取批次](training/任務書/csharp-async-read-batch.md)：原教材未得，L0；依 TD-005-R2 以官方 .NET 原理與既有原生 CI 驗有序結果、完整 fault、取消、無提前放行及報表遷移。候選程式/六組測例已交，先查最新 exact SHA CI 原始 log；有缺陷即修復，通過才存工程證據，原教材及獨立驗收仍待。
 
 ### 後續選題
 
@@ -35,6 +35,8 @@ RSB-A 為主動工程執行端，依 P1–P3 交付原任務真實成果；RSB-B
 使用者於 12 月 1 日確認的三段訓練已完成。今後接新站時先問首版成果、期限與可用人時。由 PM 自查工程實證、估算工程與 QA 的時間、寫清延後範圍。需求改版即替換原任務與驗收，再由另一位從主檔接手。[網站交付入口](WEBSITE_BOOKING_DELIVERY.md) · [範圍規劃](../.agents/skills/project-scope/SKILL.md)
 
 ## 最近完成的交接
+
+[C# DI 工程切片](training/任務書/csharp-di-lifetime.md) 已在 82f25d0 / CI 48579897681 完成 .NET 10 六組正反驗收、620 項全回歸及品質守門。原教材未得仍 L0、獨立 QA 待驗。第一階段共通契約相容性亦通過；最新記錄版 6f027977 CI 查核時仍執行中，完整版本驗收另核。
 
 [SQL 3.1.2 結構化查詢語言](training/任務書/sql-language-semantics.md)完成。未售商品報表在 SQL Server 的六組開發測例及七組獨立 QA 測例通過。明細多一筆 NULL 時仍保留真正未售的商品，原範例庫 31 表內容指紋一致。本章達 L3。[報表與重跑指引](../.agents/skills/implement-feature/references/sql-unmatched-rows.md)
 

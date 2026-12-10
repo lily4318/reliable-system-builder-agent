@@ -16,3 +16,7 @@
 ## 2026-12-10｜原生驗收失敗與修正候選
 - CI 48572397355 / job 149243682725（原工程 2c60060fc9d4b8be2f184aeff6ff5adb43451611）原始日誌：617 tests、2 failures；test_native_async_scope_lifetime 在 SDK/runtime 偵測失敗，尚未進入 C# 編譯；test_current_work_points_to_one_existing_brief 2 != 1。實查 Python raw regex 過度跳脫，受控字串重現 old False/False、fixed True/True；改同現有 interface 測試的 literal dot 匹配並新增 6 個判斷斷言（配對、回退、不配對、錯 runtime、錯版本、假名稱）。CI 無原生 SDK 仍 fail；六組原生工程驗收完全保留，尚待新 SHA 實際執行。
 - 原主檔分為唯一優先工程交接、後續選題、暫緩／受阻任務；導航測試強制分類、唯一優先、受阻不重複、所有任務書及其連結存在，新增不合格分類反例。不把文件調整當專業能力提升。
+
+
+## 2026-12-10｜原生修正實證
+工程版本 82f25d027c4ee0280cf294a29be86a73b3bf35b2 / CI 48579897681 / job 149270459984：原始日誌 DOTNET-DI-LIFETIME-PASS net10.0 six assertions groups、620 項回歸及 gate_passed=true，整套 success。原 9e2f213 Chromium readiness error 在此版本回歸通過，未變更瀏覽器測試，不將單次重跑成功當根因已證。原教材未得，5.4.2 L0 及獨立 QA 待驗，不重做已驗工程。下一專業切片見 [Sync/Async 讀取批次](csharp-async-read-batch.md)。

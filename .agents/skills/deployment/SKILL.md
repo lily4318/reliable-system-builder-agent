@@ -5,7 +5,7 @@ description: "部署、處理 CI 或版本。devops-sre 角色；交付 deployme
 # deployment｜工作技能
 
 ## 開工
-讀根 AGENTS.md、適用角色指令與正式專案來源。使用私人工作區的 `context` 取得既有產物及有效經驗，不把工作區當成正式來源或額外授權。前置產物：implementation、qa、security-review。缺件時先完成必要前置或說明阻塞；不假造產物。
+依[共通開工與交接](../../../AGENTS.md#共通開工與交接)；前置產物：implementation、qa、security-review。
 
 ## 執行
 先核對實際部署環境、權限與同 SHA 測試；準備備份、回退、版本、操作順序。人工設定附逐步 UI 欄位與檢查。未另獲授權只交部署計畫；不啟用真人收件、不盲重送。
@@ -27,7 +27,7 @@ description: "部署、處理 CI 或版本。devops-sre 角色；交付 deployme
 已開放存取但非部署者無法開啟時，不先重部署、改程式或放寬 ACL。先唯讀核正式 /exec、deploymentId/version、access（ANYONE=已登入，ANYONE_ANONYMOUS=含未登入）、executeAs；使用同一 URL 在乾淨無痕／獨立瀏覽器設定檔測所需匿名或僅一個合法非部署者帳號，另驗不應有權限的管理與資料功能。多帳號工作階段為待核來源的排查假說（原官方實讀宣稱已撤回，使用前查當前正式文檔）；若乾淨 session 成功而原環境失敗，先排 session/multi-login，單帳號或獨立 profile 優先，再知情同意下清除相關網站 Cookie/資料（可能登出、清掉偏好）；無痕也可能受第三方 Cookie 限制，不單以此判定部署失敗。都失敗再查 Workspace、OAuth、應用層/後端 ACL 與實際錯誤。不接受 cookie/token、不公開資料源、不盲重部署或誤升權。依 [原案例及待核參考連結](../../../docs/training/DECISION_LOG.md#gas-access-session-001gas-已開放存取但其他帳號無法開啟2026-11-16user_reported_recovery--official_doc_corroborated--index_candidate)；使用者回報清除 Cookie 後其他帳號恢復，根因未獨立重現；不可當正式跨帳號 UAT。
 
 ## 交付與接續
-保存實際工作成果到已授權私人工作區並以 `handoff` 登錄 deployment-plan；產物應包含需求來源、實際完成、驗證結果、未決與下一步。透過 `context` 回讀產物，下一技能讀內容而非只讀完成旗標。只有真實驗證才可稱完成；角色未被實際啟動時標記單 Agent 協作。外部寫入、正式部署與發布另需授權。
+依[共通開工與交接](../../../AGENTS.md#共通開工與交接)；產物：deployment-plan。
 
 ### GAS 多層版本同步及唯讀對帳（GAS-DIAG-002）
 分開核目標 Git SHA/完整轉換後文件/HEAD/固定 versionNumber/deploymentConfig/WEB_APP URL+access+executeAs/真 runtime；先界定候選來源與 active release，HEAD 可合法未發布。getContent HEAD 與指定 version 分讀；deployment GET 核 scriptId、version、entryPoint；updateContent PUT 全量替換，非 patch，須完整 manifest+文件、備份、獨立授權、寫前與寫後對帳；未知結果停相關寫入。更新原 deployment 可維持 URL，禁止盲建新部署；原 owner 變更/跨網域與資料相容 rollback 另核。詳 [GAS-DIAG-002](../../../docs/training/reviews/2026-11-16-gas-diagnosis.md)，離線 advice 不代表真 GAS 操作或部署核准。

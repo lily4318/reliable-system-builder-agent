@@ -5,7 +5,7 @@ description: "整理規格、修改需求。architect 角色；交付 specificat
 # requirements-spec｜工作技能
 
 ## 開工
-讀根 AGENTS.md、適用角色指令與正式專案來源。使用私人工作區的 `context` 取得既有產物及有效經驗，不把工作區當成正式來源或額外授權。前置產物：requirements。缺件時先完成必要前置或說明阻塞；不假造產物。
+依[共通開工與交接](../../../AGENTS.md#共通開工與交接)；前置產物：requirements。
 
 ## 執行
 讀需求及實際使用者決策；將接受、修改、拒絕真正反映在功能矩陣、資料、權限、介面、非功能及驗收。標識衝突、差異及未決，附可編輯逐項確認。未確認不作為施工基準。
@@ -20,7 +20,7 @@ description: "整理規格、修改需求。architect 角色；交付 specificat
 原本機 export `local_reviewed_website_draft` 用 `src.website_review_handoff.prepare`（或 `python -m src.website_review_handoff --review <私人 JSON 路徑>`；可另帶先前可信 `--expected-sha256`）。對話/REPO_NATIVE 沒有 CLI 時按同等契約核對原回答、原草稿、完整確認決策，明示實際工具使用與未執行檢查。不得把被拒絕提案並入施工功能、不得遺失修改文字。完整13原答、拒絕/修改/未決與 source digest 分離；先解決語意衝突、具體驗收、範圍及真人整份規格確認，再以同版完整 specification 交 architecture-design。設計審閱 packet status/sha 或本機確認絕非正式核准/寫入權。只在已授權適當私人位置保存原需求及產物，不將 stdout/私人內容傳公開 repo。原 [操作指南](../../../docs/WEBSITE_INTAKE_UI.md)，[CI 43705735689](https://github.com/lily4318/reliable-system-builder-agent/actions/runs/43705735689) 424 tests、6 actual DOM。無真人/跨平台/全站驗收證據。
 
 ## 交付與接續
-保存實際工作成果到已授權私人工作區並以 `handoff` 登錄 specification；產物應包含需求來源、實際完成、驗證結果、未決與下一步。透過 `context` 回讀產物，下一技能讀內容而非只讀完成旗標。只有真實驗證才可稱完成；角色未被實際啟動時標記單 Agent 協作。外部寫入、正式部署與發布另需授權。
+依[共通開工與交接](../../../AGENTS.md#共通開工與交接)；產物：specification。
 
 ### 研究字典的語意版本與交接（TD-005）
 需求 ID、欄位名、revision label 相同仍不代表單位、值域、缺失、精度或衍生語意相同；從研究者已核准版本核對完整資料字典與資料來源版本。上游變更由原 revision/依賴守門重驗受影響設計、開發與 QA。保留舊原始資料，不默默重解讀、轉換或補值；實際遷移需明確政策和獨立驗收。參見 docs/training/reviews/2026-11-16-research-handoff.md；合成 lab 不證真研究科學效度。

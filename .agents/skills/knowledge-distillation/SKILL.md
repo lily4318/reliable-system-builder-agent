@@ -5,7 +5,7 @@ description: "整理學到的事、蒸餾。learning-evaluator 角色；交付 k
 # knowledge-distillation｜工作技能
 
 ## 開工
-讀根 AGENTS.md、適用角色指令與正式專案來源。使用私人工作區的 `context` 取得既有產物及有效經驗，不把工作區當成正式來源或額外授權。前置產物：依任務所需。缺件時先完成必要前置或說明阻塞；不假造產物。
+依[共通開工與交接](../../../AGENTS.md#共通開工與交接)；前置產物：依任務所需。
 
 ## 執行
 讀私有 lessons 和案例卡，按種類及 topic 分組；完全重複去重，不同內容視為待核衝突。提出合併／取代建議，讓使用者修改確認後才新增取代事件；原歷史保留。僅已驗證可泛化結果才建知識卡，安全與正式來源永遠優先。
@@ -19,7 +19,7 @@ description: "整理學到的事、蒸餾。learning-evaluator 角色；交付 k
 驗證入口：`python -m src.curriculum_coverage`，唯一資料 [curriculum-coverage.json](../../../docs/training/curriculum-coverage.json)。工具只驗 declared inventory、owner/catalog、依賴與成熟度引用結構；BLOCKED_SOURCE 空表不是 0% 或 100%，不認證外部清單、證據或完成。取得已授權完整目錄後才宣告 COMPLETE_DECLARED，保留原來源完整性覆核，review_candidates 只是候選非開工許可；來源未取得不冒稱已學。
 
 ## 交付與接續
-保存實際工作成果到已授權私人工作區並以 `handoff` 登錄 knowledge-review；產物應包含需求來源、實際完成、驗證結果、未決與下一步。透過 `context` 回讀產物，下一技能讀內容而非只讀完成旗標。只有真實驗證才可稱完成；角色未被實際啟動時標記單 Agent 協作。外部寫入、正式部署與發布另需授權。
+依[共通開工與交接](../../../AGENTS.md#共通開工與交接)；產物：knowledge-review。
 
 ### 必要角色及研究交接蒸餾（TD-005）
 按 catalog 逐技能保留原實證、適用範圍、真缺口及下一步；不要用角色文件、測試數或重疊負例當成熟度。EP-01/04/11 的語意版本、失效與獨立解析路徑可遷移至研究字典交接；保存自寫對照及實際執行記錄，非獨立盲測、L6 或私人記憶。見 docs/training/reviews/2026-11-16-research-handoff.md。

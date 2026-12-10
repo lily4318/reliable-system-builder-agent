@@ -5,7 +5,7 @@ description: "完成某功能、實作網站。developer 角色；交付 impleme
 # implement-feature｜工作技能
 
 ## 開工
-讀根 AGENTS.md、適用角色指令與正式專案來源。使用私人工作區的 `context` 取得既有產物及有效經驗，不把工作區當成正式來源或額外授權。前置產物：specification、architecture、plan。缺件時先完成必要前置或說明阻塞；不假造產物。
+依[共通開工與交接](../../../AGENTS.md#共通開工與交接)；前置產物：specification、architecture、plan。
 
 ## 網站製作組件
 
@@ -31,7 +31,7 @@ python .agents/skills/implement-feature/scripts/render_offline_table.py approved
 依研究者核准的資料字典、欄位型別/值域、missing 與更新語意，將可接受輸入、唯一鍵、版本及 revision 守門、資料和事件更新置於同一交易。不得把 bool 當整數、缺失值補 0、靜默改研究資料或以逐列提交冒稱原子批次。匯出須明確消費者/格式、同一讀取快照、固定欄位排序與版本、可重現 bytes，必要分離機器交換與試算表閱讀格式；保留原文字及可逆契約。合成 lab 見 docs/training/reviews/2026-11-16-research-data.md；未證真試算表、正式資料字典及雲端。不要將固定合成規格套到真研究。
 
 ## 交付與接續
-保存實際工作成果到已授權私人工作區並以 `handoff` 登錄 implementation；產物應包含需求來源、實際完成、驗證結果、未決與下一步。透過 `context` 回讀產物，下一技能讀內容而非只讀完成旗標。只有真實驗證才可稱完成；角色未被實際啟動時標記單 Agent 協作。外部寫入、正式部署與發布另需授權。
+依[共通開工與交接](../../../AGENTS.md#共通開工與交接)；產物：implementation。
 
 ### 心理實驗的受控時序與事件狀態（TD-005）
 使用同頁 performance.now()/Event.timeStamp 區分事件發生與處理時間，記錄刺激 DOM 寫入、frame readiness、response window 和中斷事件。以 trial identity 防舊 callback 導致新 trial 污染；結束只一次，取消 callback、區分 valid/invalid/missing，保留原始原因/null。防 held/repeat、不可信程式事件（非反作弊保證）；依已確認研究規格處理 focus/visibility/pagehide、延遲及未完成；持久化和 reload 另驗，不把頁面離開事件當可靠收件。見 docs/training/reviews/2026-11-16-experiment-timing.md；lab 不覆蓋完整 pending watchdog、硬體精度和全部真生命週期。

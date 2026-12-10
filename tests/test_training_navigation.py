@@ -87,3 +87,37 @@ class TrainingNavigationTests(unittest.TestCase):
                 self.assertTrue(sources)
                 for source in sources:
                     self.assertTrue(source.exists(), source)
+
+    def test_shared_skill_contracts_match_catalog(self):
+        import json
+        catalog = json.loads((ROOT / "config/skill-catalog.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(catalog["skills"]), 15)
+        shared = "[共通開工與交接](../../../AGENTS.md#共通開工與交接)"
+        agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        self.assertEqual(agents.count("## 共通開工與交接\n"), 1)
+        ids = {"project-intake", "requirements-spec", "architecture-design", "task-planning",
+               "implement-feature", "debug-and-repair", "test-and-acceptance", "deployment",
+               "security-review", "learn-from-feedback", "knowledge-distillation", "resume-project"}
+        def valid(content, skill):
+            req = "、".join(skill["requires"]) or "依任務所需"
+            opening = f"## 開工\n依{shared}；前置產物：{req}。"
+            closing = f"## 交付與接續\n依{shared}；產物：{skill['produces']}。"
+            return (content.count(opening) == 1 and content.count(closing) == 1
+                    and "保存實際工作成果到已授權私人工作區並以 `handoff` 登錄" not in content
+                    and "讀根 AGENTS.md、適用角色指令與正式專案來源。" not in content)
+        seen = set()
+        for skill in catalog["skills"]:
+            if skill["id"] not in ids:
+                continue
+            seen.add(skill["id"])
+            path = ROOT / skill["path"]
+            content = path.read_text(encoding="utf-8")
+            with self.subTest(skill=skill["id"]):
+                self.assertTrue(valid(content, skill))
+                self.assertIn(ROOT / "AGENTS.md", set(local_targets(path, content)))
+                for bad in (content.replace(shared, "無共通規則", 1),
+                            content.replace(f"產物：{skill['produces']}。", "產物：wrong-artifact。"),
+                            content.replace("## 開工", "## 不查前置", 1),
+                            content.replace("## 交付與接續", "## 不交接", 1)):
+                    self.assertFalse(valid(bad, skill))
+        self.assertEqual(seen, ids)

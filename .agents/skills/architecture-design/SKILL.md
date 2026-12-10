@@ -5,7 +5,7 @@ description: "設計架構、比較方案。architect 角色；交付 architectu
 # architecture-design｜工作技能
 
 ## 開工
-讀根 AGENTS.md、適用角色指令與正式專案來源。使用私人工作區的 `context` 取得既有產物及有效經驗，不把工作區當成正式來源或額外授權。前置產物：specification。缺件時先完成必要前置或說明阻塞；不假造產物。
+依[共通開工與交接](../../../AGENTS.md#共通開工與交接)；前置產物：specification。
 
 ## 網站版面交接
 
@@ -52,7 +52,7 @@ description: "設計架構、比較方案。architect 角色；交付 architectu
 比較全域角色與「可信 session→actor→當前 study membership→operation」的授權；研究專案撤權後既有 session 不得沿用舊 membership。讀取、單筆更新及全部匯出均需 scope；study/id 複合鍵、參數化查詢、在同一交易查權限與副作用，拒絕須比較原資料、業務事件及適用 DB 快照，不只比較錯誤回應。區分安全稽核事件的合法契約與越權業務寫入。先用跨專案同 ID、撤權、讀者寫入、匯出、正常 operation 的獨立負正例；RLS 可作防縱深而非取代 API 層。參見 [受控研究 scope lab](../../../docs/training/reviews/test_research_scope.py) 及原訓練決策。本例合成 SQLite 本機證據，非真 Auth/JWT、同時撤權競寫、production 或完整資安驗收，不為無登入的靜態 APP 新增功能。
 
 ## 交付與接續
-保存實際工作成果到已授權私人工作區並以 `handoff` 登錄 architecture；產物應包含需求來源、實際完成、驗證結果、未決與下一步。透過 `context` 回讀產物，下一技能讀內容而非只讀完成旗標。只有真實驗證才可稱完成；角色未被實際啟動時標記單 Agent 協作。外部寫入、正式部署與發布另需授權。
+依[共通開工與交接](../../../AGENTS.md#共通開工與交接)；產物：architecture。
 
 ### 線上心理實驗時序與 trial 契約（TD-005）
 研究者核准 stimulus/timing window、有效性與中斷政策後，分離 wall clock、同一 context 單調時鐘、DOM write、frame proxy、input event timestamp、handler delay、terminal status；禁止跨 reload/time origin 直接相減。先比較成熟框架（jsPsych/PsychoJS 等）和必要自寫方案、平台/裝置及方法風險；rAF 或高解析 API 不等於實際物理 onset。保留 trial/attempt 版本、原始狀態、null/原因與適用校準需求，不能自動剔除或重試真研究資料。詳 docs/training/reviews/2026-11-16-experiment-timing.md；合成 lab 非科學精度驗證。

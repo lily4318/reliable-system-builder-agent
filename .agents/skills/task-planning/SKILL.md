@@ -5,7 +5,7 @@ description: "拆解任務、規劃施工。system-lead 角色；交付 plan。"
 # task-planning｜工作技能
 
 ## 開工
-讀根 AGENTS.md、適用角色指令與正式專案來源。使用私人工作區的 `context` 取得既有產物及有效經驗，不把工作區當成正式來源或額外授權。前置產物：specification、architecture。缺件時先完成必要前置或說明阻塞；不假造產物。
+依[共通開工與交接](../../../AGENTS.md#共通開工與交接)；前置產物：specification、architecture。
 
 ## 執行
 先核 PM 的已確認交付約定（TD-005），不另外建立任務池，不將非必要改善或未核准範圍塞入工作包。重大範圍/時程/成本改動交 PM 協商；既有依賴、復原及授權守門保留。為每個工作包列出需求 ID、owner、實際檔路徑、前置工作、驗收與風險。依 DAG 先完成最小垂直切片；僅獨立任務平行，必要人工決策用可修改選項。
@@ -23,7 +23,7 @@ revise 與 extend-topology 皆不得利用新圖解除舊 worker 保護。真正
 任務拆解遇已綁定池，不直接 add 或用分開寫入繞過 guard。review 同一 snapshot 取得全任務 revision 與 artifact_heads，依正式來源使用 extend-topology 明確新增節點與前置邊；檢查唯一 producer、catalog 祖先、DAG、gate、受影響既有 worker。保留無關 DONE 與歷史；受影響 DONE 及產物重驗。活躍受影響 worker 先對帳，不改其依賴；未知提交查 extension-status，禁止盲重送。詳細契約見 docs/TEAM_WORKBENCH.md；根需求仍用原 combined revise。
 
 ## 交付與接續
-保存實際工作成果到已授權私人工作區並以 `handoff` 登錄 plan；產物應包含需求來源、實際完成、驗證結果、未決與下一步。透過 `context` 回讀產物，下一技能讀內容而非只讀完成旗標。只有真實驗證才可稱完成；角色未被實際啟動時標記單 Agent 協作。外部寫入、正式部署與發布另需授權。
+依[共通開工與交接](../../../AGENTS.md#共通開工與交接)；產物：plan。
 
 ### 研究語意變更的必要交接（TD-005）
 現有 DAG/worker/revision 守門之外，將已核准研究需求 ID 與字典語意版本（欄位、單位、缺失、值域、精度）及決策來源綁至架構、實作、QA 與匯出。拒絕舊 PASS、重複必要產物或來源字典不符；不自動遷移舊資料、不重建任務池。QA 驗實際值與版本，空匯出亦需有可信版本資訊。實例 docs/training/reviews/2026-11-16-research-handoff.md；現有權限與 worker 對帳仍優先。

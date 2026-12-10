@@ -5,7 +5,7 @@ description: "檢查權限、隱私及安全。security 角色；交付 security
 # security-review｜工作技能
 
 ## 開工
-讀根 AGENTS.md、適用角色指令與正式專案來源。使用私人工作區的 `context` 取得既有產物及有效經驗，不把工作區當成正式來源或額外授權。前置產物：architecture。缺件時先完成必要前置或說明阻塞；不假造產物。
+依[共通開工與交接](../../../AGENTS.md#共通開工與交接)；前置產物：architecture。
 
 ## 執行
 核對資料分類、最小權限、威脅情境及故障邊界；以具體測試及修復建議交 Developer、SRE。僅要求必要的安全驗證；不把安全檢查擴成主要開發工作。
@@ -28,7 +28,7 @@ Architect 建立角色與所有權矩陣，Security 核 exposed schema、GRANT�
 比較全域角色與「可信 session→actor→當前 study membership→operation」的授權；研究專案撤權後既有 session 不得沿用舊 membership。讀取、單筆更新及全部匯出均需 scope；study/id 複合鍵、參數化查詢、在同一交易查權限與副作用，拒絕須比較原資料、業務事件及適用 DB 快照，不只比較錯誤回應。區分安全稽核事件的合法契約與越權業務寫入。先用跨專案同 ID、撤權、讀者寫入、匯出、正常 operation 的獨立負正例；RLS 可作防縱深而非取代 API 層。參見 [受控研究 scope lab](../../../docs/training/reviews/test_research_scope.py) 及原訓練決策。本例合成 SQLite 本機證據，非真 Auth/JWT、同時撤權競寫、production 或完整資安驗收，不為無登入的靜態 APP 新增功能。
 
 ## 交付與接續
-保存實際工作成果到已授權私人工作區並以 `handoff` 登錄 security-review；產物應包含需求來源、實際完成、驗證結果、未決與下一步。透過 `context` 回讀產物，下一技能讀內容而非只讀完成旗標。只有真實驗證才可稱完成；角色未被實際啟動時標記單 Agent 協作。外部寫入、正式部署與發布另需授權。
+依[共通開工與交接](../../../AGENTS.md#共通開工與交接)；產物：security-review。
 
 ### GAS 入口、執行者及訪客權限（GAS-DIAG-002）
 access 與 executeAs 分開，USER_DEPLOYING 的 effective user 不代表訪客；ActiveUser email 空白時需識別的操作拒絕，禁止 fallback 到部署者、client email/role。核准匿名非特權入口不等於管理功能公開；每個 server RPC/route 校驗角色及資料範圍，隱藏 UI 不能代替 ACL。USER_ACCESSING 查 granular OAuth scope、Workspace 政策/資源 ACL，不盲升 scope、不公開 Sheet/Drive、不傳 OAuth token；暫時 user key 作診斷而非登入證明。真角色正負測、未預期公開存取立即安全 HOLD，保留 C3/UAT。詳 [GAS-DIAG-002](../../../docs/training/reviews/2026-11-16-gas-diagnosis.md)。

@@ -5,7 +5,7 @@ description: "測試網站、驗收功能。qa-uat 角色；交付 qa。"
 # test-and-acceptance｜工作技能
 
 ## 開工
-讀根 AGENTS.md、適用角色指令與正式專案來源。使用私人工作區的 `context` 取得既有產物及有效經驗，不把工作區當成正式來源或額外授權。前置產物：implementation。缺件時先完成必要前置或說明阻塞；不假造產物。
+依[共通開工與交接](../../../AGENTS.md#共通開工與交接)；前置產物：implementation。
 
 ## 網頁驗收組件
 
@@ -30,7 +30,7 @@ description: "測試網站、驗收功能。qa-uat 角色；交付 qa。"
 正反測追溯字典、版本、批次、缺失值與匯出格式；拒絕時核對所有相關紀錄、revision 及事件。使用獨立解析器路徑讀回 CSV 並比預期值/欄序/資料版本，非只看行數。以真第二連線在讀版本與讀 rows 間提交，核對兩者同一快照及下一版正確，重複匯出 bytes 必須一致。對危險文字前綴、逗號、引號、CR/LF 和 Unicode 測完整可逆性；不把 CSV quoting 或合成 prefix 檢查當 Excel/其他試算表的完整安全證明。詳 docs/training/reviews/2026-11-16-research-data.md（10/10；對照 8 failures；非獨立盲測、真人UAT）。
 
 ## 交付與接續
-保存實際工作成果到已授權私人工作區並以 `handoff` 登錄 qa；產物應包含需求來源、實際完成、驗證結果、未決與下一步。透過 `context` 回讀產物，下一技能讀內容而非只讀完成旗標。只有真實驗證才可稱完成；角色未被實際啟動時標記單 Agent 協作。外部寫入、正式部署與發布另需授權。
+依[共通開工與交接](../../../AGENTS.md#共通開工與交接)；產物：qa。
 
 ### 心理實驗的瀏覽器時序品質（TD-005）
 用真瀏覽器執行刺激 DOM 和自動化按鍵，同時計錄不同時間代理與 QA oracle，負測 wall clock 注入、主執行緒阻塞/延遲、重複或合成輸入、timeout、中斷；檢查狀態、row uniqueness、null 及版本。不將 programmatic blur/hidden/pagehide 冒稱真失焦、或軟體時間代理冒稱硬體精度。實際未產生預期 OS/browser transition 時保留 SKIP/BLOCKED，不計通過；不同設備/瀏覽器及研究者科學精度確認另行驗。原 lab 11 PASS / 1 SKIP；對照8 FAIL，詳 docs/training/reviews/2026-11-16-experiment-timing.md。不得以自動化輸入當人類反應。

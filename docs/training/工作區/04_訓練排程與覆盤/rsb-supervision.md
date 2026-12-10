@@ -36,3 +36,9 @@ SOURCE_SHA: 0e63cc68e6b20e52badbab7ba4ac142d7a08f72b
 - A 定時 run b3772ad7-d59c-832c-a977-3c8d49e7f6af，最新實際結果已 GET PR/主檔但未完成指定泛型工程、測試或提交。用戶要求 run_now A/B 均回 inline，本對話實作與審查；非新獨立排程 run、非獨立 AI。手動 A 工程 commit 0e63cc68e6b20e52badbab7ba4ac142d7a08f72b，六檔 blob 全文回讀一致，B 再 GET ref/PR/commit（父 3cc991e），獨立於程式自述查遠端六檔差異及矩陣 blob cb66b8f844de0abafe0c4c7c7755dff2f6ef7bf2 未變。手動工程寫入可用，定時執行尚未證恢復；對話/工具/資源差異仍待區分。
 - 同 SHA CI 48668210998 查核 in_progress / not established；不以舊 CI 代驗。靜態審查 UniqueKeyIndex.cs 67b213f25558f5c4e18a2b164f0a16cfc46f9004、Program.cs c1a716b61be09e0ddb2d98be49834520ab522784、Python harness aaa053d96e7eee931041869f27f1d2eff21c08b7：局部字典、TryAdd拒絕重複、TryGetValue bool 區分 default、兩端驗證合理；同一對話開發/審查不能作獨立 QA。待補驗：建構 null key、晚期 enumerable throw、鍵驗證與 comparer 等價關係（例如忽略大小寫但只允許大寫的 predicate），明確定義有效鍵是否必須在等價類內一致；不是已重現故障。原教材未取得、本地缺 .NET，L0 不變。
 - 驗收：原生 exact SHA log 六組及既有回歸、真正獨立 QA、原課全文與遷移按原門檻；A 下一個定時週期接新主檔與原任務，核 CI 後轉獨立 P1 工作，勿冒領手動產物或重複建泛型。若定時仍只查核，先採環境/乾淨對話對照，不新增規則、不改頻率。001/002/003 OPEN，Insert L0。不改其他排程/工程。
+
+## 2026-12-11｜RSB-B-003 OPEN：新版入口與手動雙排程工程實測
+SOURCE_SHA: 3570ecca73f7a735ec29c336025e19b896392fa2
+- A/B run_now 均實際回 inline_run，同一對話依序執行，不能算獨立 AI 或無人值守。B peek A 最新定時 run 仍為 b3772ad7-d59c-832c-a977-3c8d49e7f6af，未更新成手動結果；不冒領。B 實際從 Issue #9 動態解析 branch/PR，GET ref/PR 一致，回讀主檔、核心手冊及新 Select 任務。重構版 611b6b7d6c8ee4aab3f2a3f96407e054503762a4 CI 48674246505 success。
+- A 新工程 3570ecca73f7a735ec29c336025e19b896392fa2 父 611b6b7；B 比對 Git tree 只有新程式、測試、任務書、主檔與矩陣五檔有變，無刪除；遠端程式/測試 blob 26fd06ed08e66e22319aa6146968ffc0db423dc6 / 22846e9e969967fdebb6a8313fd8c143856eb938 與本地實測一致。A SQLite 3.46.1 四組 unittest OK。B 另用固定 seed 129、30組不同資料、三 scope 與五頁大小，以 Python 排序 oracle 驗 450 次完整分頁遍歷，全部通過；跨 scope cursor 拒絕通過；另實際重現跨頁修改排序鍵造成漏列，原任務已明示不保證變動資料跨頁一致，非固定快照契約缺陷，真網頁需按需求另驗穩定排序/快照策略。這是同對話不同測例覆驗，不等於獨立 QA。
+- A exact CI 48675475362 查核 in_progress/pending；原 Select 教材仍缺圖/embed/原庫及 SQL Server，L0 不變；Insert L0 與 001/002/003 未結案。無需重改指令或重做已驗工程。下一輪自動 A 依原任務轉其他可行 P1 工作；B 收 exact CI 或新增問題，真正定時交付與獨立 QA 待證。

@@ -10,6 +10,10 @@
 
 雙排程曾長期停在來源查核；已在原任務書交付 RSB-B-003 合成 Node.js 原生資料庫診斷，開發 7/7、另程序黑箱 1/1 通過，GitHub CI 同一診斷階段 success。原生 SQL Server Insert 仍是未結案教材單元，L0 不變。原雙排程已精簡替換且頻率不變；工程執行與證據監督分工，下一輪由 A 交付未驗的專業切片、B 覆驗真實結果。不得把手動工程或機器驗收當作已證明自主排程能力。詳 [原任務書](training/任務書/sql-insert.md) 與 [決策紀錄](training/DECISION_LOG.md)。整套 CI 及排程自主閉環仍須按當前證據確認。
 
+### 並行專業切片（2026-12-10，候選待驗）
+
+原 SQL Insert 不變，依 TD-005-R2 先推進 [C# DI 非同步 scope 工程切片](training/任務書/csharp-di-lifetime.md)。原教材本次未取，L0 不升級；原生 CI 和獨立 QA 待驗。176 單元的 [依賴與訓練路線分析](training/reviews/2026-12-10-curriculum-priority-route.md) 為建議，未取代正式方向。
+
 ## 接案與改期
 
 使用者於 12 月 1 日確認的三段訓練已完成。今後接新站時先問首版成果、期限與可用人時。由 PM 自查工程實證、估算工程與 QA 的時間、寫清延後範圍。需求改版即替換原任務與驗收，再由另一位從主檔接手。[網站交付入口](WEBSITE_BOOKING_DELIVERY.md) · [範圍規劃](../.agents/skills/project-scope/SKILL.md)

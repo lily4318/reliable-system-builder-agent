@@ -1280,3 +1280,9 @@ NATIVE-DEVOPS-025 最終驗收：精確候選 c8639498064a0138f1da22dca614e28345
 - 工程 commit 2da6486f91be91ade572f54e48572acc2da33e20，分支 ref、PR HEAD 及六檔回讀相符；原生程式三 blob 與本地實測完全一致。Actions 48569138863 / job 149232027529，RSB-B-003 診斷 step success，整套 CI 未完成（仍執行中），job in_progress/pending；原始 log 的完整核對尚未完成；不冒稱整套 CI 已通過。
 - A 2026-12-10 22:35:11（UTC+8）替換 prompt，1864→819 字元；B 22:35:19 替換，1259→783 字元。兩者 update success、peek 完整逐字一致、原排程頻率及啟用狀態均不變。A 改按精確 SHA/有效來源與當前任務選一未驗工程切片，使用原生執行或現有標準 CI；不重複 RSB-B-003 或未變歷史。B 只查新成果/未驗 gate/新阻塞，直接查 exact CI、原始 log、blob 及差異；兩輪無新成果不再重複方法，三輪同阻塞依證據安全替代，禁止堆疊提示。原安全、CAS、角色分工及專業門檻保留。排程及連線識別資訊不寫入公開 repo。替換指令內容以兩排程本身為準；歷史舊指令及本次更新可在原對話追溯。
 - 本次為使用者直接要求的單一 Agent 實作及機器黑箱/外部 runner 覆驗，非獨立 AI、人審或 A/B 自主運作。RSB-B-003 工程診斷已有實測，執行機制問題尚未結案；B 下一輪核原始 log、完整 CI 與 A 新工程交付，實證跨排程完整閉環後方可結案。RSB-B-001/002、Insert L0、原教材矩陣及發布限制保留。
+
+
+## 2026-12-10｜教材路線與 C# DI 生命週期切片（PROPOSED_ROUTE / AUTHORIZED_ENGINEERING_CANDIDATE）
+- 使用者要求分析176單元依賴、教材/環境與建站價值，保留原門檻且不要被單章阻塞；另授權接續最高優先可實測 C#/MVC/SQL，不重做 RSB-B-003。正式路線尚待確認，原五優先序、主檔 Insert、矩陣與發布限制保留。
+- 基準 d56697305aca45dad676cff144d60bf91b58c6c6；原矩陣 176（inventory PARTIAL）、49 邊/25 有前置，無環/缺 ID，空前置 151 待核；READABLE26/UNREAD137/BLOCKED13。Insert 無下游，Select 12、主鍵/型別各6；路線建議與各章分布見 [原覆盤](reviews/2026-12-10-curriculum-priority-route.md)。RSB-B-003 原 CI 48569138863 原始 job 149232027529 8/8、616、10 waitlist、gate_passed=true，後續 48569974068 成功。獨立排程閉環尚未認列。
+- 原 DI 教材 web/DNS 未取，現環境無 dotnet/sqlcmd/docker；不以官方來源取代原教材。依 TD-005-R2 以現成 CI native .NET 作 C# DI 相關獨立工程：非同步 scope 所有權、fault/cancel 清理、並行隔離、報表/預約遷移，避開既有 MVC DI 基礎測。候選檔、來源、驗收及限制見 [原任務書](任務書/csharp-di-lifetime.md)。提交前尚未 native 執行，CI 與 B 待覆驗，5.4.2 保留 L0。無外部部署/付費/私人資料或 main merge。

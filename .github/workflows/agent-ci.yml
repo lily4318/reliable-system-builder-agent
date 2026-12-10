@@ -29,6 +29,15 @@ jobs:
           cp examples/dotnet-waitlist/schema.sql "$stage/"
           git rev-parse HEAD > "$stage/SOURCE_COMMIT"
           WAITLIST_DLL="$stage/Waitlist.dll" python examples/dotnet-waitlist/verify_waitlist.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.16.0"
+      - name: RSB-B-003 synthetic native database diagnostic (not SQL Server)
+        run: |
+          node --version
+          git rev-parse HEAD
+          git hash-object examples/rsb-b003-registration.mjs tests/rsb-b003-registration.test.mjs tests/rsb-b003-verifier.test.mjs
+          node --test tests/rsb-b003-registration.test.mjs tests/rsb-b003-verifier.test.mjs
       - name: Offline unit tests
         run: python -m unittest discover -s tests -v
       - name: List skill catalog (offline)

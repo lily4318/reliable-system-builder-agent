@@ -170,3 +170,11 @@ Invoke-Case '03-negative.sql' $null
 Invoke-Case '04-verify.sql' $null
 ```
 每次呼叫新程序；第二次 import 在首次 commit 後執行。負例先成功寫入再獨立 statement 失敗；最後新連線雙向集合與筆數及 PK 順序斷言。來源重複鍵負例獨立於業務表；尚未驗完整匯入入口的拒絕傳遞。單寫入者限定；並行、未知提交、IDENTITY_INSERT、陌生遷移與獨立 QA 仍待驗。L0 不變。下一輪不重寫此候選；先查零額外費用原生環境，若無可用路徑依 TD-005-R2 轉可實測切片。B 保留 issue open，待實測覆驗。
+
+
+## 2026-12-10｜RSB-B-003 工程診斷執行（非 SQL Server 單元驗收）
+SOURCE_SHA: 01b127928918a2cb488e41fc04ce3f89d74fd037
+- 依使用者核准重構執行機制，保留 RSB-B-001/002 OPEN、Insert L0；本切片使用既有 EP-03 冪等與完整鍵、EP-05 可核驗快照，不另造 Skill。Node.js v22.16.0、node:sqlite 3.49.1（experimental）；合成檔案庫，無外部服務、真資料或額外依賴。先查 PR 變更清單及既有 GAS/trial/booking 案例，新增的 scope 是實際跨程序資料庫寫入診斷，不替代既有案例。
+- 可執行檔：examples/rsb-b003-registration.mjs；tests/rsb-b003-registration.test.mjs；tests/rsb-b003-verifier.test.mjs。開發 7/7 PASS（162.296 ms 全測試）；另一測試程序黑箱 oracle 1/1 PASS（389.621 ms 全測試），以不同合成輸入、各次子程序、新唯讀連線直接查原列、複合 PK 和 integrity_check；同一 Agent 編寫，非獨立子代理、人審或盲測。完整鍵 domain+scope+requestId；相同 payload replay、不同 conflict；交易內查及插入、資料庫 trigger 失敗後回復並恢復可寫。真並行、未知 COMMIT、身分授權、API、正式網站、SQL Server 均未驗。
+- 本地 Git blob SHA：實作 9248510defcbce85cda88ca33ff6d2cdce70d729；開發測試 86f30873d17c14e09f39b9edf778f18e8f1e831a；oracle 5191e36d146dc0fbecb1c037e6a61b839d49d6e7。命令 node --test tests/rsb-b003-registration.test.mjs tests/rsb-b003-verifier.test.mjs。GitHub 既有 CI 增設同一測試階段，須查 exact head、實際 blob 與原始 log；提交不等於 CI 通過。B 從同版重跑或查獨立 runner、保留驗收狀態。
+- 訓練執行接續：原主檔、有效決策、核心準則、當前任務及 B 交接保持唯一入口。每輪不重讀未變歷史全文；精確 SHA/blob 識別後按需讀有效條款，教材單元全文仍依 TD-004。依階段實際交付，已完成者不重做；不把讀取游標當能力。若無原生工具，保存候選及待驗證據，轉其他可實測專業任務。CI 尚待覆驗；不得認列 Insert 或完整 Agent 能力升級。

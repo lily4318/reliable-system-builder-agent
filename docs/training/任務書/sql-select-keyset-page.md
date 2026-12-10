@@ -15,3 +15,6 @@
 ## 實證與下一步
 
 本地 SQLite 3.46.1，`python -m unittest discover -s tests -v`：4 tests OK；來源 blob 26fd06ed08e66e22319aa6146968ffc0db423dc6，測試 blob 22846e9e969967fdebb6a8313fd8c143856eb938。既有免費 CI 待同版驗證，獨立 QA 尚未執行。B 可用新資料集驗全序、每頁邊界、異常 cursor；未取得原課及原生 SQL Server 保持 L0。A 不重做本地已驗測例，可接下一個 P1 獨立切片；有新 CI 失敗才修復。
+
+
+2026-12-11 後續 CI 回讀：3570ecca73f7a735ec29c336025e19b896392fa2 / [48675475362](https://github.com/lily4318/reliable-system-builder-agent/actions/runs/48675475362) / job 149612233733，四組 keyset tests 均 ok；完整 626 tests 有 1 error（Chromium TARGET_ENDPOINT_UNAVAILABLE / IO_WAIT / host_io_pressure=ELEVATED），未通過全回歸，根因未證。B 同對話 450 遍歷覆驗已存 rsb-supervision.md，非獨立 QA。保留 L0；不重做 keyset，不降低瀏覽器驗收。

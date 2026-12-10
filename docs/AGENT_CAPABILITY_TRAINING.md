@@ -14,7 +14,7 @@
 
 ### 優先工程交接
 
-[SQL 3.2.4 Select：固定範圍鍵集分頁](training/任務書/sql-select-keyset-page.md)。原任務保存本地 SQLite 實證；待 CI/B 不阻其他可行工作。
+[SQL 3.3.1 Join：指定時點的預約狀態報表](training/任務書/sql-booking-asof.md)。本地 SQLite 實測已保存；待 CI/B，原教材與前置未完整驗收，不認列原課。
 
 ### 後續選題
 
@@ -37,6 +37,8 @@ A 做工程，B 只對新證據或問題獨立覆驗；[監督覆盤](training/�
 沿[網站交付入口](WEBSITE_BOOKING_DELIVERY.md)及[範圍規劃](../.agents/skills/project-scope/SKILL.md)，已知規格不重問；先確認首版成果、期限、可用人時，改版替換受影響原任務與驗收。必要真人授權仍獨立。
 
 ## 工程成果索引（按需）
+
+- [SQL 固定範圍鍵集分頁](training/任務書/sql-select-keyset-page.md)。
 
 - [C# 泛型](training/任務書/csharp-generic-key-index.md)。
 - [C# DI](training/任務書/csharp-di-lifetime.md)、[SQL 結構化查詢](training/任務書/sql-language-semantics.md)、[SQL 範例資料庫](training/任務書/sql-demo-db.md)。

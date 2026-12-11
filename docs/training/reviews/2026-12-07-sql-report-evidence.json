@@ -1,0 +1,331 @@
+{
+  "unit": "3.1.2",
+  "task_source_commit": "71a1626245db231f82e4d109907abf7cd1f913f6",
+  "course_source_sha256": "b9fdd4df141cf073b615346472366e77d60cfffb9d6b5ab10ce7336f425527ea",
+  "course_figure_count": 5,
+  "course_figures_sha256": "4dcdcd9441a15a1599960fc352ecca1d0291e9a7c75c46915d7ecdc49d93301d",
+  "course_style_sha256": "200fcdea8061c9ca0b46cd477f3dc40e82e82d1f356a60d14af7e471d31368e4",
+  "time_basis": "UTC timestamps. Elapsed time for each database exercise includes its client calls.",
+  "developer": {
+    "start": "2026-12-07T12:41:48.182020+00:00",
+    "engine": "15.0.4382.1",
+    "report_sha256": "5961969fc6c24fd2b94fcc1ff0b4f31cd2096f2f45bd0d123fbbcf7d8adcf4ca",
+    "baseline_before": "SQL311 tables=31 populated=27 rows=471 primary_keys=31",
+    "contents_before": "43676243bc4f4631af1a472e5174ebb6f935a2d6b15f1da2ae14eb9b365a1799",
+    "course_prediction": {
+      "eligible": 10,
+      "details": 40,
+      "null_detail_keys": 0,
+      "known_distinct_detail_keys": 10,
+      "expected_missing_ids": []
+    },
+    "course_source_counts": "10|40|0|10",
+    "course_report_rows": 0,
+    "course_not_in_rows": 0,
+    "cases_start": "2026-12-07T12:41:48.851901+00:00",
+    "cases_finish": "2026-12-07T12:41:49.595794+00:00",
+    "native_cases": [
+      "no-details: report=[11, 22, 33] not_in=[11, 22, 33]",
+      "one-match: report=[11, 33] not_in=[11, 33]",
+      "duplicate-and-orphan: report=[11, 33] not_in=[11, 33]",
+      "same-plus-null: report=[11, 33] not_in=[]",
+      "only-null: report=[11, 22, 33] not_in=[]",
+      "all-sold: report=[] not_in=[]"
+    ],
+    "scratch_objects_after": 0,
+    "baseline_after": "SQL311 tables=31 populated=27 rows=471 primary_keys=31",
+    "contents_after": "43676243bc4f4631af1a472e5174ebb6f935a2d6b15f1da2ae14eb9b365a1799",
+    "finish": "2026-12-07T12:41:50.123701+00:00"
+  },
+  "dialect_check": {
+    "ordered_input": [
+      7,
+      2
+    ],
+    "sql_server_top": 2,
+    "sqlite_limit": 2,
+    "sqlite_version": "3.53.1"
+  },
+  "independent_expectations": {
+    "file": "examples/sql-reports/missing-sales-qa-cases.json",
+    "receipt": {
+      "utc": "2026-12-07T12:39:29.2514071+00:00",
+      "sha256": "d168e6d440f9b8da610016271465e00b7296eda158f004ab3e921843e11626c4",
+      "cases": 7,
+      "stage": "Frozen before receiving or opening the implementation SQL."
+    }
+  },
+  "independent_qa": {
+    "task_source": "71a1626245db231f82e4d109907abf7cd1f913f6",
+    "fixture_sha256": "d168e6d440f9b8da610016271465e00b7296eda158f004ab3e921843e11626c4",
+    "before_query_disclosed": "2026-12-07T12:39:29.2514071+00:00",
+    "sql_sha256": "5961969fc6c24fd2b94fcc1ff0b4f31cd2096f2f45bd0d123fbbcf7d8adcf4ca",
+    "environment": "SQL Server 2019 Express LocalDB 15.0.4382.1; SQL_Latin1_General_CP1_CI_AS",
+    "method": "New sqlcmd process with -i and the unchanged candidate file for each case. Fixture tables checked before/after in a READ_ONLY database.",
+    "started_utc": "2026-12-07T12:44:18.570519+00:00",
+    "cases": [
+      {
+        "case": "mixed",
+        "expected": [
+          [
+            12,
+            "QA-Z20"
+          ],
+          [
+            45,
+            "QA-A14"
+          ]
+        ],
+        "actual": [
+          [
+            12,
+            "QA-Z20"
+          ],
+          [
+            45,
+            "QA-A14"
+          ]
+        ],
+        "not_in_expected": [
+          [
+            12,
+            "QA-Z20"
+          ],
+          [
+            45,
+            "QA-A14"
+          ]
+        ],
+        "not_in_actual": [
+          [
+            12,
+            "QA-Z20"
+          ],
+          [
+            45,
+            "QA-A14"
+          ]
+        ],
+        "state_sha256_before_and_after": "b5ef1784e6f2f68685fbb81857a9564f02c3976e87ded1b852e1d859ce6ba51d",
+        "db_read_only": true,
+        "columns": [
+          "Id",
+          "ProductNo"
+        ],
+        "executed_utc": "2026-12-07T12:44:19.063095+00:00",
+        "candidate_seconds": 0.052
+      },
+      {
+        "case": "empty_details",
+        "expected": [
+          [
+            11,
+            "QA-EARLY"
+          ],
+          [
+            20,
+            "QA-LATE"
+          ]
+        ],
+        "actual": [
+          [
+            11,
+            "QA-EARLY"
+          ],
+          [
+            20,
+            "QA-LATE"
+          ]
+        ],
+        "not_in_expected": [
+          [
+            11,
+            "QA-EARLY"
+          ],
+          [
+            20,
+            "QA-LATE"
+          ]
+        ],
+        "not_in_actual": [
+          [
+            11,
+            "QA-EARLY"
+          ],
+          [
+            20,
+            "QA-LATE"
+          ]
+        ],
+        "state_sha256_before_and_after": "6ad66faaaca681b570e4612a5790469ec4b4e169a0c8366e1a298a495e36796a",
+        "db_read_only": true,
+        "columns": [
+          "Id",
+          "ProductNo"
+        ],
+        "executed_utc": "2026-12-07T12:44:19.535182+00:00",
+        "candidate_seconds": 0.045
+      },
+      {
+        "case": "all_sold",
+        "expected": [],
+        "actual": [],
+        "not_in_expected": [],
+        "not_in_actual": [],
+        "state_sha256_before_and_after": "67d0e91da7a9dfc111e149202844f288a743e81914a05170db2000051d6c5dc4",
+        "db_read_only": true,
+        "columns": [
+          "Id",
+          "ProductNo"
+        ],
+        "executed_utc": "2026-12-07T12:44:20.008362+00:00",
+        "candidate_seconds": 0.056
+      },
+      {
+        "case": "repeat_detail",
+        "expected": [
+          [
+            12,
+            "QA-Z20"
+          ],
+          [
+            45,
+            "QA-A14"
+          ]
+        ],
+        "actual": [
+          [
+            12,
+            "QA-Z20"
+          ],
+          [
+            45,
+            "QA-A14"
+          ]
+        ],
+        "not_in_expected": [
+          [
+            12,
+            "QA-Z20"
+          ],
+          [
+            45,
+            "QA-A14"
+          ]
+        ],
+        "not_in_actual": [
+          [
+            12,
+            "QA-Z20"
+          ],
+          [
+            45,
+            "QA-A14"
+          ]
+        ],
+        "state_sha256_before_and_after": "700f47dfeb136cbebad33417c2bcb5c26f9d2bb7913eff8936cd38803bbe3527",
+        "db_read_only": true,
+        "columns": [
+          "Id",
+          "ProductNo"
+        ],
+        "executed_utc": "2026-12-07T12:44:20.529790+00:00",
+        "candidate_seconds": 0.052
+      },
+      {
+        "case": "null_added_to_repeat",
+        "expected": [
+          [
+            12,
+            "QA-Z20"
+          ],
+          [
+            45,
+            "QA-A14"
+          ]
+        ],
+        "actual": [
+          [
+            12,
+            "QA-Z20"
+          ],
+          [
+            45,
+            "QA-A14"
+          ]
+        ],
+        "not_in_expected": [],
+        "not_in_actual": [],
+        "state_sha256_before_and_after": "534dfe513fd026cb4a8b0766a39986da4af1faf1c3e233ffd98c8fb056b246db",
+        "db_read_only": true,
+        "columns": [
+          "Id",
+          "ProductNo"
+        ],
+        "executed_utc": "2026-12-07T12:44:21.016153+00:00",
+        "candidate_seconds": 0.052
+      },
+      {
+        "case": "no_products",
+        "expected": [],
+        "actual": [],
+        "not_in_expected": [],
+        "not_in_actual": [],
+        "state_sha256_before_and_after": "7c699ee5eca08321a46122646997f76a74225dffb8f4c39c1a84e1510400beab",
+        "db_read_only": true,
+        "columns": [
+          "Id",
+          "ProductNo"
+        ],
+        "executed_utc": "2026-12-07T12:44:21.490059+00:00",
+        "candidate_seconds": 0.053
+      },
+      {
+        "case": "business_key_not_id",
+        "expected": [
+          [
+            4,
+            "0007"
+          ]
+        ],
+        "actual": [
+          [
+            4,
+            "0007"
+          ]
+        ],
+        "not_in_expected": [
+          [
+            4,
+            "0007"
+          ]
+        ],
+        "not_in_actual": [
+          [
+            4,
+            "0007"
+          ]
+        ],
+        "state_sha256_before_and_after": "7080608a512bd4c44ba70bdc9cd10a6d2c9ef9c0532c6789df21ab94e03f1a58",
+        "db_read_only": true,
+        "columns": [
+          "Id",
+          "ProductNo"
+        ],
+        "executed_utc": "2026-12-07T12:44:21.990018+00:00",
+        "candidate_seconds": 0.053,
+        "wrong_join_by_id_actual": [
+          [
+            9,
+            "7"
+          ]
+        ]
+      }
+    ],
+    "finished_utc": "2026-12-07T12:44:22.271660+00:00",
+    "wall_seconds": 3.702,
+    "separate_query_processes": 7,
+    "matched_cases": 7,
+    "all_source_rows_unchanged": true
+  }
+}

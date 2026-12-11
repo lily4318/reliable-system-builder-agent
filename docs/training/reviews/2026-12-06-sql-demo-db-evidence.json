@@ -1,0 +1,148 @@
+{
+  "unit": "3.1.1",
+  "base": "72f8bc93f1ebdd84540d1468cb7a0066ff4a4f89",
+  "source_sha256": {
+    "lesson.md": "3e01cfc26254c8cdfe758ca794888299ee33a6200cc5309b12d51beda99fdabd",
+    "table.md": "1888f769f5cd1411e4c76137d3571cbd73a7af70bd2374c2d5472b063f892ce2",
+    "data.md": "d3d16ce1c4b434bc32aee297f9e388f7f896a450d407c918b76a3dedb19c2f03",
+    "shared.md": "200fcdea8061c9ca0b46cd477f3dc40e82e82d1f356a60d14af7e471d31368e4"
+  },
+  "figures": 6,
+  "figure_set_sha256": "9bc07491e91f4684e484df157845da1af5e653119ca49d63ca3ddeeb9eed16fe",
+  "time_basis": "ISO timestamps are UTC. CLI and comparison durations exclude the interruption between working sessions.",
+  "developer": {
+    "after_injected_failure": {
+      "sql_error": 51990,
+      "tables_read_back": 0
+    },
+    "cli_cases": {
+      "init_RSB311_wrong": {
+        "exit": 16,
+        "result": "51001"
+      },
+      "init_sqldemo": {
+        "exit": 0,
+        "result": "SQL311 tables=31 populated=27 rows=471 primary_keys=31"
+      },
+      "init_sqldemo_retry": {
+        "exit": 16,
+        "result": "51004"
+      },
+      "verify_sqldemo": {
+        "exit": 0,
+        "result": "SQL311 tables=31 populated=27 rows=471 primary_keys=31"
+      }
+    },
+    "client": "Version 15.0.1300.359 NT",
+    "control_row_preserved": true,
+    "empty_tables": 0,
+    "engine": "15.0.4382.1",
+    "final_readback": "SQL311 tables=31 populated=27 rows=471 primary_keys=31",
+    "finished_utc": "2026-12-06T09:33:24.672128+00:00",
+    "old_stdin": {
+      "exit": 0,
+      "input_bytes": 72430,
+      "receipt": false,
+      "tables_read_back": 0
+    },
+    "program_sha256": "25711a0e5e5f7b7803e6fcb63c5c681a5420657505cf28b2cca84b704177ecdd",
+    "started_utc": "2026-12-06T09:33:22.064289+00:00"
+  },
+  "concurrent_init": {
+    "contention_error": 51002,
+    "after_release": "SQL311 tables=31 populated=27 rows=471 primary_keys=31"
+  },
+  "independent_qa": {
+    "blank": {
+      "before": "version=15.0.4382.1 localdb=1 sqldemo_objects=0 sqldb_objects=0",
+      "after_wrong": "version=15.0.4382.1 localdb=1 sqldemo_objects=0 sqldb_objects=0"
+    },
+    "wrong": {
+      "case": "wrong",
+      "cli_sha256": "25711a0e5e5f7b7803e6fcb63c5c681a5420657505cf28b2cca84b704177ecdd",
+      "started_utc": "2026-12-06T09:32:28.6861438+00:00",
+      "finished_utc": "2026-12-06T09:32:29.0832859+00:00",
+      "seconds": 0.397,
+      "exit_code": 16,
+      "sql_error": 51001,
+      "result": null,
+      "expected_outcome": true
+    },
+    "init": {
+      "case": "init",
+      "cli_sha256": "25711a0e5e5f7b7803e6fcb63c5c681a5420657505cf28b2cca84b704177ecdd",
+      "started_utc": "2026-12-06T09:32:29.2754772+00:00",
+      "finished_utc": "2026-12-06T09:32:29.6352379+00:00",
+      "seconds": 0.36,
+      "exit_code": 0,
+      "sql_error": null,
+      "result": "SQL311 tables=31 populated=27 rows=471 primary_keys=31",
+      "expected_outcome": true
+    },
+    "verify": {
+      "case": "verify",
+      "cli_sha256": "25711a0e5e5f7b7803e6fcb63c5c681a5420657505cf28b2cca84b704177ecdd",
+      "started_utc": "2026-12-06T09:32:29.6505740+00:00",
+      "finished_utc": "2026-12-06T09:32:29.8702032+00:00",
+      "seconds": 0.22,
+      "exit_code": 0,
+      "sql_error": null,
+      "result": "SQL311 tables=31 populated=27 rows=471 primary_keys=31",
+      "expected_outcome": true
+    },
+    "before-repeat": {
+      "case": "before-repeat",
+      "source_tables": 31,
+      "source_rows": 471,
+      "populated": 27,
+      "columns": 208,
+      "index_columns": 53,
+      "indexes_including_pk": 51,
+      "catalog_matches": true,
+      "default_constraints": 1,
+      "per_table_counts_matched": 31,
+      "matched_rows": 471,
+      "mismatched_rows": 0,
+      "field_comparisons": 3775,
+      "mismatched_fields": 0,
+      "verified_utc": "2026-12-06T09:35:11.697382+00:00",
+      "seconds": 0.218
+    },
+    "repeat": {
+      "case": "repeat",
+      "cli_sha256": "25711a0e5e5f7b7803e6fcb63c5c681a5420657505cf28b2cca84b704177ecdd",
+      "started_utc": "2026-12-06T09:35:59.2886629+00:00",
+      "finished_utc": "2026-12-06T09:35:59.5225266+00:00",
+      "seconds": 0.234,
+      "exit_code": 16,
+      "sql_error": 51004,
+      "result": null,
+      "expected_outcome": true
+    },
+    "after-repeat": {
+      "case": "after-repeat",
+      "source_tables": 31,
+      "source_rows": 471,
+      "populated": 27,
+      "columns": 208,
+      "index_columns": 53,
+      "indexes_including_pk": 51,
+      "catalog_matches": true,
+      "default_constraints": 1,
+      "per_table_counts_matched": 31,
+      "matched_rows": 471,
+      "mismatched_rows": 0,
+      "field_comparisons": 3775,
+      "mismatched_fields": 0,
+      "verified_utc": "2026-12-06T09:35:59.968918+00:00",
+      "seconds": 0.196
+    },
+    "preservation": {
+      "before": "tables=31 signature=7046AFC195F811A6059CC71176B8B1786D078B1D4E4BE678B495F6F0BFB854F8 marker=1 wrongdb_objects=0",
+      "after": "tables=31 signature=7046AFC195F811A6059CC71176B8B1786D078B1D4E4BE678B495F6F0BFB854F8 marker=1 wrongdb_objects=0",
+      "duplicate_error": 2601,
+      "table_creation_and_identity_hash_unchanged": true,
+      "original_table_marker_retained": true
+    }
+  }
+}

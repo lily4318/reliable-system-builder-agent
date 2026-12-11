@@ -4,6 +4,8 @@
 
 面向實際專案的工程工作先讀適用版本的 `release/current_release.yaml`、`AGENTS.md`、`config/agent-policy.yaml`、`docs/ARCHITECTURE.md` 及原案正式來源。正式發布狀態在 main 核對。
 
+**候選受訓 Agent 獨立試用**：使用者明示試用現行訓練候選時，由 Issue #9 定位精確 HEAD，載入該版本 AGENTS 及使用者交付入口、按需技能和有效知識，以受訓者身分實際完成所給的合成任務或接續既有已授權專案；不進入訓練者的主檔/教材管理路線，不自行改 Agent 來使測試通過。記錄實際載入版本、採用的技能、原工作產物、測試及限制；獨立測試環境或評閱仍須真實存在。正式使用不因候選試用而自動切換 main 或取得外部權限。
+
 ## 先找適用技能
 使用 config/skill-catalog.json 選按需技能；操作範例見 docs/TEAM_WORKBENCH.md。使用者可說「我想建立網站」「幫我除錯」「繼續」「記住這個做法」「整理經驗」，不需記指令。依 AGENTS.md 的執行模式及 docs/TEAM_WORKBENCH.md「平台原生工作模式」工作：有已授權私人工作區才啟用 SQLite 的 context/handoff/learning/tasks 操作；只有 GitHub 讀寫權時採 REPO_NATIVE，以正式來源、公開案例、原 commit/CI、原工作紀錄作交接；只有唯讀權時明示 READ_ONLY。缺私人工作區不必要求使用者安裝工具，私人資料不得移入公開 repo；只保存實際獲授權且可公開的工程證據。
 

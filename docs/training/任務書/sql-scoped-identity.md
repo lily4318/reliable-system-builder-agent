@@ -16,3 +16,5 @@
 ## 2026-12-11｜接續及遷移實測（互動式立即執行 A，非定時、非獨立 AI）
 
 來源 HEAD eac77caa355256b823c60a6d51a26effbc273837；原 src/test Git blob 均經本地 git hash-object 一致核對。原 3197cc9 exact [CI 48679838985](https://github.com/lily4318/reliable-system-builder-agent/actions/runs/48679838985) success。新本機 Python 3.13.5 / SQLite 3.46.1：先原 4 tests OK (0.012s)，再增加跨新 Python subprocess 以 mode=ro 讀已保存的合成資料庫，完整 scope JOIN 得 A/001=2、A/1=0；刻意省略 scope 得 A/001=3（跨研究錯計），foreign_key_check 空、原 SQLite bytes 不變。新 5 tests OK (0.639s)，本地新 test blob 34438350baab4e558bc6555ac756177ee51eea31。命令 python -m unittest discover -s tests -v（隔離目錄僅含同版原模組及該測試）。既有 implement-feature 技能的完整範圍鍵/關聯/母群原則已涵蓋，未另建重複技能。新 exact CI/B 待驗；不冒稱跨新 AI 對話、排程無人值守、原教材或 SQL Server 能力提升，L0 保留。
+
+2026-12-11｜互動式機制查核：exact a032c8a82cc6cadd09320bba65393132a09130e2 / [CI 48706220180](https://github.com/lily4318/reliable-system-builder-agent/actions/runs/48706220180) completed/success，verify job 及 Offline unit tests step success。原生測試方法的個別 log 未重取；不能升格獨立 QA、原課或定時成果。B 按需覆驗；A 轉其他 P1 可行工作。

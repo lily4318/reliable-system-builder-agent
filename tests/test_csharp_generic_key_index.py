@@ -50,5 +50,7 @@ class CSharpGenericKeyIndexTests(unittest.TestCase):
                 "PASS invalid input rejects at both boundaries",
                 "PASS snapshot associations and empty input",
                 "PASS transfer to integer keys and nullable values",
+                "PASS null key rejects construction after valid entry",
+                "PASS late source failure preserves existing snapshot and disposes enumeration",
             ])
-            print("DOTNET-GENERIC-KEY-INDEX-PASS " + framework + " six assertion groups", flush=True)
+            print("DOTNET-GENERIC-KEY-INDEX-PASS " + framework + " eight assertion groups", flush=True)

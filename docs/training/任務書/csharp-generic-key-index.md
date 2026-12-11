@@ -15,3 +15,6 @@
 ## 2026-12-11｜下一個定時工程切片
 原 B 監督紀錄已指出建構時 null key、enumerable 迭代中途拋出及 comparer/predicate 的等價契約尚未覆驗。先完成前兩項：新增 null key 建構拒絕（檢查實際例外及參數）與來源列舉先有合法資料、再拋出明確例外的測試，確認既有獨立索引不受影響；不得為使測試通過而改弱業務契約。自行讀實作和原測試決定是否另有必要修正，保持原六組；更新 tests/test_csharp_generic_key_index.py 的預期輸出及必要證據。比較器/有效鍵契約可按實證接續，不擅定使用者領域規則。原課 L0 保留。
 既有 CI 48706220180 的 verify job 和 Offline unit tests step 已成功，原生 .NET fixture 在既有 CI 內有可重現入口。排程本地缺 SDK 時直接以 GitHub 候選提交觸發既有 CI，先保存真實新工程、回讀 exact blob/head，再由 B 接續核原生 log/適用回歸；不另開 workflow、服務或費用。CI 成功不代獨立 Agent 能力或原教材。此交接由使用者互動修正，不認列 A 工程成果；實際新測例尚未編寫或執行，留給定時 A 驗證。若原件已有同等有效證據，不重做，直接選下一切片。
+
+## 2026-12-11｜立即執行 A 對照（非定時）
+以 edf55b41b5237aa7157381db6232f1ddc157f25d 為基準，依實際技能目錄載入；exact CI 48743004668 成功，原生日誌六組泛型 assertion pass、634 tests。run_now 由平台回傳 inline，故本輪工程不得認列定時恢復。保留原六組，新增 null key 在一筆合法資料後拒絕（ArgumentNullException/ParamName key），以及延遲列舉在 yield 一筆後拋出同一例外實例、finally dispose、不回傳部分索引、既有索引內容不變。原 UniqueKeyIndex.cs 不動。測試 harness 精確要求八組輸出。原教材 L0，無獨立 QA 或受訓者前後測升級。新版本原生與完整 CI 待實際結果，B 依新 SHA 核原生日誌；下一個定時 A 不重做本切片，依現有 P1 選題與待驗情形繼續工程，不能把此互動提交算成自主成果。

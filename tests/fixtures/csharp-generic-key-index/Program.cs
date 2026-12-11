@@ -47,3 +47,33 @@ Check(!scores.TryGet(44,out var noRecord) && noRecord is null);
 Check(scores.TryGet(43,out var ready) && ready == "ready");
 Reject<ArgumentException>(() => scores.TryGet(0,out _),"key");
 Console.WriteLine("PASS transfer to integer keys and nullable values");
+
+Reject<ArgumentNullException>(() => new UniqueKeyIndex<string,int>(
+    new[] { Entry("valid",1),Entry<string,int>(null!,2) },StringComparer.Ordinal,ValidCode),"key");
+Check(index.Count == 2 && index.TryGet("S01",out var retainedZero) && retainedZero == 0);
+Console.WriteLine("PASS null key rejects construction after valid entry");
+
+var enumerationFailure = new InvalidOperationException("Synthetic source enumeration failure");
+bool disposed = false;
+int yielded = 0;
+IEnumerable<KeyValuePair<string,int>> BrokenSource()
+{
+    try
+    {
+        yielded++;
+        yield return Entry("NEW",99);
+        throw enumerationFailure;
+    }
+    finally { disposed = true; }
+}
+UniqueKeyIndex<string,int>? failedIndex = null;
+try
+{
+    failedIndex = new UniqueKeyIndex<string,int>(BrokenSource(),StringComparer.Ordinal,ValidCode);
+    throw new Exception("Expected source enumeration failure");
+}
+catch (InvalidOperationException e) when (ReferenceEquals(e,enumerationFailure)) { }
+Check(yielded == 1 && disposed && failedIndex is null);
+Check(index.Count == 2 && index.TryGet("S02",out var retainedTwelve) && retainedTwelve == 12);
+Check(!index.TryGet("NEW",out _));
+Console.WriteLine("PASS late source failure preserves existing snapshot and disposes enumeration");

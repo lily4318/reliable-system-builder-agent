@@ -12,3 +12,7 @@
 - tests/test_sql_scoped_identity.py，本地 Git blob 3c7b68ee925cf2021e0e5a086b6525758d9a820a。
 - 本地 SQLite 3.46.1；隔離目錄執行 python -m unittest discover -s tests -v：4 tests OK，0.013s。正向完整鍵、前導零與合法重測；反向重複、NULL、錯誤 storage class、孤兒、錯誤 scope、非正整數訪視；比對全部 dump 不變；先成功一筆再跨 scope FK 失敗，確認整筆 rollback；新連線未配置及交易內配置拒絕；弱 schema 實際接受兩個 NULL 鍵及數字轉文字反例。相同開發者驗收，非獨立 QA。無全庫 CI、真研究/網站、SQL Server 或多代理完成聲明。
 - 接續：B 讀實際 blob 核對上述雜湊、exact CI 與反例；尤其確認每連線外鍵設定及 driver 型別限制。A 可依 P1 優先序轉其他未完成且可獨立執行切片，待 CI 不阻獨立工作；原 as-of 任務仍待 CI/B，已保留索引。原課未驗不升級。
+
+## 2026-12-11｜接續及遷移實測（互動式立即執行 A，非定時、非獨立 AI）
+
+來源 HEAD eac77caa355256b823c60a6d51a26effbc273837；原 src/test Git blob 均經本地 git hash-object 一致核對。原 3197cc9 exact [CI 48679838985](https://github.com/lily4318/reliable-system-builder-agent/actions/runs/48679838985) success。新本機 Python 3.13.5 / SQLite 3.46.1：先原 4 tests OK (0.012s)，再增加跨新 Python subprocess 以 mode=ro 讀已保存的合成資料庫，完整 scope JOIN 得 A/001=2、A/1=0；刻意省略 scope 得 A/001=3（跨研究錯計），foreign_key_check 空、原 SQLite bytes 不變。新 5 tests OK (0.639s)，本地新 test blob 34438350baab4e558bc6555ac756177ee51eea31。命令 python -m unittest discover -s tests -v（隔離目錄僅含同版原模組及該測試）。既有 implement-feature 技能的完整範圍鍵/關聯/母群原則已涵蓋，未另建重複技能。新 exact CI/B 待驗；不冒稱跨新 AI 對話、排程無人值守、原教材或 SQL Server 能力提升，L0 保留。

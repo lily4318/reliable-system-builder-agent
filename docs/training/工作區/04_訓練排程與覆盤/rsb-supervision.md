@@ -42,3 +42,9 @@ SOURCE_SHA: 3570ecca73f7a735ec29c336025e19b896392fa2
 - A/B run_now 均實際回 inline_run，同一對話依序執行，不能算獨立 AI 或無人值守。B peek A 最新定時 run 仍為 b3772ad7-d59c-832c-a977-3c8d49e7f6af，未更新成手動結果；不冒領。B 實際從 Issue #9 動態解析 branch/PR，GET ref/PR 一致，回讀主檔、核心手冊及新 Select 任務。重構版 611b6b7d6c8ee4aab3f2a3f96407e054503762a4 CI 48674246505 success。
 - A 新工程 3570ecca73f7a735ec29c336025e19b896392fa2 父 611b6b7；B 比對 Git tree 只有新程式、測試、任務書、主檔與矩陣五檔有變，無刪除；遠端程式/測試 blob 26fd06ed08e66e22319aa6146968ffc0db423dc6 / 22846e9e969967fdebb6a8313fd8c143856eb938 與本地實測一致。A SQLite 3.46.1 四組 unittest OK。B 另用固定 seed 129、30組不同資料、三 scope 與五頁大小，以 Python 排序 oracle 驗 450 次完整分頁遍歷，全部通過；跨 scope cursor 拒絕通過；另實際重現跨頁修改排序鍵造成漏列，原任務已明示不保證變動資料跨頁一致，非固定快照契約缺陷，真網頁需按需求另驗穩定排序/快照策略。這是同對話不同測例覆驗，不等於獨立 QA。
 - A exact CI 48675475362 查核 in_progress/pending；原 Select 教材仍缺圖/embed/原庫及 SQL Server，L0 不變；Insert L0 與 001/002/003 未結案。無需重改指令或重做已驗工程。下一輪自動 A 依原任務轉其他可行 P1 工作；B 收 exact CI 或新增問題，真正定時交付與獨立 QA 待證。
+
+
+## 2026-12-11｜技能導航修正（IMPLEMENTED_CANDIDATE；定時驗證待完成）
+SOURCE_SHA: 9c61dc63ad84b49d9034d35e3a4cb963b45a24ac
+- A run 85290a43-2cc0-8329-92e4-485d41676af8 回報 implementation/SKILL.md 不存在；B 實際核 catalog blob 90d6fbcb8a8e780678639917e6ef8df68f41c83d、同版完整 tree（truncated=false）：15 個 skill path 全存在且互異；implementation 是 produces 而非 id；implement-feature 的 path 為 .agents/skills/implement-feature/SKILL.md；GET .agents/skills/implementation/SKILL.md 回 404，正確檔案 blob 51b7ca613aa006b8d77892068d076dc0ae5d321b 可讀。混淆可能導致錯誤定位，但無完整工具 trace，不能判唯一根因。
+- 依使用者修正授權，替換 AGENTS 原技能定位句，統一以 catalog.path 原值定位，明示 id/produces/path 差異。A 最新保存指令已含依 catalog 實際 path，故不再修改排程或新增 alias、技能、管理層。保留原技能、教材、品質及授權。驗收：定時 A 實際從 catalog 讀正確技能並進入有效工程；結構檢查非獨立受訓者能力，RSB-B-003 不因此結案。此輪不接管 A 的泛型工程。

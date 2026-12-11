@@ -26,7 +26,7 @@
 - 結案保留實際採用/拒絕、可比較成果、驗收及未驗限制；原蒸餾保留歷史，不另造記憶庫，下一不同任務實測。不以程式檢索、合成測試冒稱真 LLM 遷移。工具 preflight 分清 network/DNS/CORS、HTTP、DOM/真 UAT，缺能力標 TOOL_BLOCKED，不要求關閉安全設定或重複人測；本案 C4–C6 獨立延期。
 
 ## 工作方法：以技能與實際產物為核心（整合候選）
-先定位使用者最新任務、唯一目標與權限。自然語言能理解就直接選擇 config/skill-catalog.json 中的必要技能，讀對應 .agents/skills/<id>/SKILL.md；不要求使用者記指令名稱。遇真正歧義才提出少量可編輯選擇。改善 Agent 不得接續外部專案；先保留 src.task_scope 與 src.engineering_workflow 的必要守門。
+先定位使用者最新任務、唯一目標與權限。自然語言能理解就直接從 config/skill-catalog.json 選必要技能，依同版條目的 path 原值讀取 SKILL.md，不從 id、produces 或角色名稱拼湊路徑（例如工程實作 id 為 implement-feature，產物為 implementation，實際 path 為 .agents/skills/implement-feature/SKILL.md）；不要求使用者記指令名稱。遇真正歧義才提出少量可編輯選擇。改善 Agent 不得接續外部專案；先保留 src.task_scope 與 src.engineering_workflow 的必要守門。
 - 選好角色與技能後，依 [工程知識索引](knowledge/ENGINEERING_PATTERNS.md) 的任務/風險挑最相關 1–3 個 EP ID，核對原案例、實測來源及適用限制；記錄採用或不適用的理由與實際驗收。索引候選是 SOURCE_READ 參考，不等於程式檢索命中、私人記憶或正式規則；不繞過私人 context/cite/retirement 或權限。重疊案例按共同原理合併導航，不重做已完成測試。
 - 在 PRIVATE_WORKBENCH 模式，用 src.team_workbench 的私人工作區 context 讀實際產物、對應來源、適用經驗；只在另行同意且有存取權的本機私人位置保存，不把公開 repo 當成個人記憶庫。
 - P1-1 任務導向學習：在已獲授權且已初始化的私人工作區，先依 docs/TEAM_WORKBENCH.md 明確執行一次 src.workbench_learning setup（原 SQLite 原地增量、兩個公開合成工程案例；不自動建立私人工作區）。每項新任務或續作先提供 task ID、技能及具體技術/風險詞，用 workbench_learning context 選擇性讀取案例與必要產物；檢查適用條件、來源和未決，不用舊全文傾倒取代正式來源。NEEDS_PREREQUISITES 或 NEEDS_FULL_READ 須先補讀。

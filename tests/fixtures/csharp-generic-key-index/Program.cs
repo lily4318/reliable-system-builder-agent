@@ -77,3 +77,16 @@ Check(yielded == 1 && disposed && failedIndex is null);
 Check(index.Count == 2 && index.TryGet("S02",out var retainedTwelve) && retainedTwelve == 12);
 Check(!index.TryGet("NEW",out _));
 Console.WriteLine("PASS late source failure preserves existing snapshot and disposes enumeration");
+
+ // Validity must be invariant across keys that the comparer considers equal.
+var canonicalOnly = new UniqueKeyIndex<string,int>(
+    new[] { Entry("ABC",7) },StringComparer.OrdinalIgnoreCase,
+    k => k == k.ToUpperInvariant());
+Check(canonicalOnly.TryGet("ABC",out var canonicalValue) && canonicalValue == 7);
+Reject<ArgumentException>(() => canonicalOnly.TryGet("abc",out _),"key");
+var equivalentValidity = new UniqueKeyIndex<string,int>(
+    new[] { Entry("ABC",7) },StringComparer.OrdinalIgnoreCase,
+    k => k.StartsWith("A",StringComparison.OrdinalIgnoreCase));
+Check(equivalentValidity.TryGet("abc",out var equivalentValue) && equivalentValue == 7);
+Reject<ArgumentException>(() => equivalentValidity.TryGet("B",out _),"key");
+Console.WriteLine("PASS comparer and validity contract counterexample and compatible predicate");

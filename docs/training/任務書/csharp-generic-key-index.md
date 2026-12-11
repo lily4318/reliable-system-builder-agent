@@ -18,3 +18,6 @@
 
 ## 2026-12-11｜立即執行 A 對照（非定時）
 以 edf55b41b5237aa7157381db6232f1ddc157f25d 為基準，依實際技能目錄載入；exact CI 48743004668 成功，原生日誌六組泛型 assertion pass、634 tests。run_now 由平台回傳 inline，故本輪工程不得認列定時恢復。保留原六組，新增 null key 在一筆合法資料後拒絕（ArgumentNullException/ParamName key），以及延遲列舉在 yield 一筆後拋出同一例外實例、finally dispose、不回傳部分索引、既有索引內容不變。原 UniqueKeyIndex.cs 不動。測試 harness 精確要求八組輸出。原教材 L0，無獨立 QA 或受訓者前後測升級。新版本原生與完整 CI 待實際結果，B 依新 SHA 核原生日誌；下一個定時 A 不重做本切片，依現有 P1 選題與待驗情形繼續工程，不能把此互動提交算成自主成果。
+
+## 2026-12-11｜定時 A：比較器與有效鍵契約
+基準 03af24e098e69e764f4d6cb3ec74e551b7e2dfe8；前次八組已存在，不重做。新增第九組原生反例及正例：OrdinalIgnoreCase 與僅接受大寫的 predicate 不相容時，等價鍵查詢仍遭拒；使用相同大小寫語意的 predicate 時等價鍵可查得，非法鍵仍拒絕。這是呼叫端契約而非任意 comparer/predicate 可自動驗證的保證；不擅改領域規則。保留原八組與實作，原生 CI 待核，原課 L0 不升級。下一輪可轉 P1 其他未完成單元；B 核新 SHA 原生日誌及反例適用性。

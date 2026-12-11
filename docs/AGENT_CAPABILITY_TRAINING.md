@@ -14,7 +14,7 @@
 
 ### 優先工程交接
 
-[SQL 3.3.1 Join：指定時點的預約狀態報表](training/任務書/sql-booking-asof.md)。本地 SQLite 實測已保存；待 CI/B，原教材與前置未完整驗收，不認列原課。
+[資料庫 2.2.2／2.2.3 相關工程：研究範圍與完整識別鍵](training/任務書/sql-scoped-identity.md)。本地 SQLite 四組測試已通過，待 exact CI/B，原課 L0 不變。
 
 ### 後續選題
 
@@ -37,6 +37,8 @@ A 做工程與版本演進，按核心手冊第4節常設授權可推進合格�
 沿[網站交付入口](WEBSITE_BOOKING_DELIVERY.md)及[範圍規劃](../.agents/skills/project-scope/SKILL.md)，已知規格不重問；先確認首版成果、期限、可用人時，改版替換受影響原任務與驗收。必要真人授權仍獨立。
 
 ## 工程成果索引（按需）
+
+- [SQL 指定時點預約報表](training/任務書/sql-booking-asof.md)：本地實測已保存，待 exact CI/B。
 
 - [SQL 固定範圍鍵集分頁](training/任務書/sql-select-keyset-page.md)。
 

@@ -16,7 +16,6 @@
 
 接續 [C# 泛型唯一鍵索引](training/任務書/csharp-generic-key-index.md) 的未驗邊界：新增原生正反測、使用既有 .NET CI 執行。此為定時 A 寫入/工程接續的單次對照切片，非永久限定題目。完成後依下列路線接續，不重做已完成測試。實際進度、阻塞與 CI 只在原任務書維護。
 
-[研究範圍與完整識別鍵](training/任務書/sql-scoped-identity.md) 的既有成果及待驗事項由原任務書承接，B 按需覆驗。
 
 ### 後續選題
 
@@ -37,6 +36,8 @@ A 做工程與版本演進，按核心手冊第4節常設授權可推進合格�
 沿[網站交付入口](WEBSITE_BOOKING_DELIVERY.md)及[範圍規劃](../.agents/skills/project-scope/SKILL.md)，已知規格不重問；先確認首版成果、期限、可用人時，改版替換受影響原任務與驗收。必要真人授權仍獨立。
 
 ## 工程成果索引（按需）
+
+- [研究範圍與完整識別鍵](training/任務書/sql-scoped-identity.md)：既有成果及待驗事項由原任務書承接，B 按需覆驗。
 
 - [SQL 指定時點預約報表](training/任務書/sql-booking-asof.md)：本地實測已保存，待 exact CI/B。
 

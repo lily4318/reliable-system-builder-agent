@@ -23,7 +23,7 @@
 - 開源可攜式入口：`START_HERE.md`、`AGENTS.md`、`.github/agents/`、`.agents/skills/`、`.claude/skills/`。
 - 去識別化事故與回歸測試，可避免重複忽略已發生的失效模式。
 - Python 標準函式庫的**安全政策評測**和 GitHub Actions 週期性唯讀 CI。
-- 每次更新須有來源版本、差異、測試、完整回讀與人工核准；部署與正式收件另行控制。
+- 每次更新須有來源版本、適用測試與回讀；本 Agent 自身依[核心手冊](docs/training/CORE_TRAINING_PRINCIPLES.md)常設授權持續演進，保留適用獨立審查及正式版本門檻；外部專案部署與正式收件另行控制。
 
 ## 本機驗證（不需付費模型 API）
 ```bash

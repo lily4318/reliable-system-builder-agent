@@ -8,7 +8,7 @@ description: "部署、處理 CI 或版本。devops-sre 角色；交付 deployme
 依[共通開工與交接](../../../AGENTS.md#共通開工與交接)；前置產物：implementation、qa、security-review。
 
 ## 執行
-先核對實際部署環境、權限與同 SHA 測試；準備備份、回退、版本、操作順序。人工設定附逐步 UI 欄位與檢查。未另獲授權只交部署計畫；不啟用真人收件、不盲重送。
+先核對實際部署環境、權限與同 SHA 測試；準備備份、回退、版本、操作順序。人工設定附逐步 UI 欄位與檢查。Agent 自身的 NT$0 隔離訓練部署依核心手冊第4節常設授權，條件具備即實際執行與驗收；未獲授權的外部專案或正式營運只交計畫。訓練不啟用真人收件、不盲重送。
 
 ### 四平台線上部署與驗收（TP-006 / NATIVE-CLOUD-016-STACK-SELECTION）
 依 [多平台選型及實戰指南](../../../docs/CLOUD_ARCHITECTURE_SELECTION.md) C0–C6，先確認原資源身份、tool permissions、plan/remaining cost、source SHA/CI、backup/rollback；C3 單獨可編輯明示授權，禁止將 selection/advisory/需求確認視為外部部署授權。按 Pages artifact/URL、GAS scriptId/version/deploymentId/exec、Worker version/D1 schema、Supabase project/migration/front URL 取得實際讀回、遠端正負測、持久化與復原。未知/部分寫入先 READ_ONLY_RECONCILE；不盲送，不自動升級或正式啟用。無實際工具/授權時明確缺件與最少人工操作。

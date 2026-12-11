@@ -31,6 +31,9 @@ fail_closed:
   - unexpected_access
   - public_sensitive_data
   - missing_formal_approval
+# Generic/external-project automation defaults. RSB's own explicitly authorized
+# training lifecycle is governed by docs/training/CORE_TRAINING_PRINCIPLES.md section 4
+# and real GitHub/release gates; do not infer an external-project grant from it.
 allow_auto_merge: false
 allow_auto_deploy: false
 allow_live_intake: false

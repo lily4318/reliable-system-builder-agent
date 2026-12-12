@@ -21,3 +21,6 @@
 
 ## 2026-12-11｜定時 A：比較器與有效鍵契約
 基準 03af24e098e69e764f4d6cb3ec74e551b7e2dfe8；前次八組已存在，不重做。新增第九組原生反例及正例：OrdinalIgnoreCase 與僅接受大寫的 predicate 不相容時，等價鍵查詢仍遭拒；使用相同大小寫語意的 predicate 時等價鍵可查得，非法鍵仍拒絕。這是呼叫端契約而非任意 comparer/predicate 可自動驗證的保證；不擅改領域規則。保留原八組與實作，原生 CI 待核，原課 L0 不升級。下一輪可轉 P1 其他未完成單元；B 核新 SHA 原生日誌及反例適用性。
+
+
+2026-12-13｜原生 CI 覆驗：exact 724827d039b02139a3ff57a42c54ece3c74e97e1 / [CI 48750353249](https://github.com/lily4318/reliable-system-builder-agent/actions/runs/48750353249) / job 149864269439，直接讀原始日誌：DOTNET-GENERIC-KEY-INDEX-PASS net10.0 nine assertion groups，該測項 ok，Ran 634 tests in 283.195s，gate_passed true。工程開發回歸已通過；原教材 L0、獨立受訓者與獨立 QA 待驗，不阻 A 轉新工程，不重做九組。

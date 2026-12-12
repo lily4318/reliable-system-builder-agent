@@ -48,3 +48,11 @@ SOURCE_SHA: 3570ecca73f7a735ec29c336025e19b896392fa2
 SOURCE_SHA: 9c61dc63ad84b49d9034d35e3a4cb963b45a24ac
 - A run 85290a43-2cc0-8329-92e4-485d41676af8 回報 implementation/SKILL.md 不存在；B 實際核 catalog blob 90d6fbcb8a8e780678639917e6ef8df68f41c83d、同版完整 tree（truncated=false）：15 個 skill path 全存在且互異；implementation 是 produces 而非 id；implement-feature 的 path 為 .agents/skills/implement-feature/SKILL.md；GET .agents/skills/implementation/SKILL.md 回 404，正確檔案 blob 51b7ca613aa006b8d77892068d076dc0ae5d321b 可讀。混淆可能導致錯誤定位，但無完整工具 trace，不能判唯一根因。
 - 依使用者修正授權，替換 AGENTS 原技能定位句，統一以 catalog.path 原值定位，明示 id/produces/path 差異。A 最新保存指令已含依 catalog 實際 path，故不再修改排程或新增 alias、技能、管理層。保留原技能、教材、品質及授權。驗收：定時 A 實際從 catalog 讀正確技能並進入有效工程；結構檢查非獨立受訓者能力，RSB-B-003 不因此結案。此輪不接管 A 的泛型工程。
+
+
+## 2026-12-13｜RSB-B-003 OPEN：雙排程執行載體退化與導航修正
+SOURCE_SHA: 724827d039b02139a3ff57a42c54ece3c74e97e1
+- 實際 peek A run 46779359-6abc-8325-9ddb-d69a2d6f8cd4（12/13 00:00，8.147秒）、B run b12be756-9014-8328-9e47-397f097bec1d（12/12 23:30，6.456秒），兩者最近25輪皆平台 completed，但最新 A 僅讀 Issue，B 未取 A/HEAD。HEAD/PR 自12/11 17:02未變。互動查同帳號 Issue/ref/PR/原件成功；未證全面權限故障。兩者 existing_chat、environment inherited/null，工具未提供模式、模型與執行資源修改欄位；無獨立載入環境對照，不能確定平台或長對話是根因。B 原持久化紀錄停於技能導航修正。
+- exact 724827d CI 48750353249 原始 job 149864269439 證實九組 .NET 及634回歸。主檔仍導向已完成工程、A 指令仍有舊測例；依使用者確認修正主檔、原泛型任務及下一切片，基本 NULL/zero 舊 lab 不重跑，另作報表母群與三種缺失狀態。保留原教材及矩陣。此為互動修復，非 A 自主成果。
+- 已在當前互動隔離 Python/SQLite 3.46.1 環境實跑固定資料 A/B/empty 三個預期及省略 scope 反例；A 回傳 (4,3,2,1,1,5.0)，B (1,1,1,0,0,20.0)，empty (0,0,0,NULL,NULL,NULL)。此僅確認可行工程環境和試題判別力，不是交付、獨立 AI 或三組實驗完成；正式契約空母群計數為0、平均 NULL。未找到 dotnet。新對話/工程載體自動觸發未證，不能用同對話 run_now 冒充。
+- 依使用者同意的載體可替換方案，先精簡 A/B 日常指令至現行原件與實際行動，頻率維持；保留品質與常設授權。原 A/B 指令可從排程歷史及本輪對話追溯。不得把設定更新、CI 或本輪互動算成定時恢復；以三輪真實自主新成果、獨立覆驗及受訓者/使用者新對話另驗。001/002/003 OPEN、原教材成熟度不變。現有定時機制標尚未穩定可用，非永久停用。

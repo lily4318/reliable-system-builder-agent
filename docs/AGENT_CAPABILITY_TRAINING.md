@@ -1,6 +1,6 @@
 # 工程 Agent 現行訓練主檔｜總任務書
 
-2026-12-11 更新。目的與有效共識以[核心手冊](training/CORE_TRAINING_PRINCIPLES.md)為準；本檔只負責訓練路線、當前工作與導航。從[現行版本入口](https://github.com/lily4318/reliable-system-builder-agent/issues/9)定位已授權 branch，再讀精確 HEAD，不固定歷史 PR。
+2026-12-13 更新。目的與有效共識以[核心手冊](training/CORE_TRAINING_PRINCIPLES.md)為準；本檔只負責訓練路線、當前工作與導航。從[現行版本入口](https://github.com/lily4318/reliable-system-builder-agent/issues/9)定位已授權 branch，再讀精確 HEAD，不固定歷史 PR。
 
 ## 目前工作
 
@@ -14,7 +14,7 @@
 
 ### 優先工程交接
 
-接續 [C# 泛型唯一鍵索引](training/任務書/csharp-generic-key-index.md) 的未驗邊界：新增原生正反測、使用既有 .NET CI 執行。此為定時 A 寫入/工程接續的單次對照切片，非永久限定題目。完成後依下列路線接續，不重做已完成測試。實際進度、阻塞與 CI 只在原任務書維護。
+接續 [SQL 評估完成率與缺失值報表](training/任務書/sql-assessment-completeness.md)；先讀原任務指定的最小工程，直接完成可驗實作、正反測與保存。既有泛型工程九組原生測試已完成，其他待驗條件留原件。此切片亦供執行載體對照，完成後依下列路線及實證更新本處指向下一未完成任務，不重做已驗工作；詳細狀態只在原任務書。
 
 
 ### 後續選題

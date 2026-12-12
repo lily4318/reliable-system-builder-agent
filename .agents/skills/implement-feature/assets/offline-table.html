@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$title</title>
+  <style>
+    :root { color-scheme: light; color: #1b3035; background: #f5f4ed; font-family: "Source Sans 3", "Microsoft JhengHei", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 60rem; margin: 0 auto; padding: clamp(1rem, 5vw, 3.5rem); }
+    h1 { margin: 0 0 1.4rem; padding: 1rem 0; border-top: .32rem solid #36726f; font: 700 clamp(1.65rem, 5vw, 2.8rem)/1.25 "Spectral", "PMingLiU", serif; }
+    table { width: 100%; border-collapse: collapse; line-height: 1.55; }
+    th, td { padding: .7rem .85rem; text-align: start; vertical-align: top; white-space: pre-wrap; overflow-wrap: anywhere; }
+    h1 { overflow-wrap: anywhere; }
+    thead { background: #264b50; color: white; }
+    tbody tr { border-bottom: 1px solid #a3b4ae; }
+    tbody tr:nth-child(odd) { background: #fffef9; }
+    @media (max-width: 38rem) {
+      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      table, tbody, tr { display: block; }
+      tbody tr { padding: .5rem 0; }
+      td { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: .75rem; padding: .3rem .6rem; }
+      td::before { content: attr(data-label); color: #355550; font-weight: 700; }
+      td span { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="page-title">$title</h1>
+    <table aria-labelledby="page-title">
+      <thead><tr>$headings</tr></thead>
+      <tbody>
+$rows
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

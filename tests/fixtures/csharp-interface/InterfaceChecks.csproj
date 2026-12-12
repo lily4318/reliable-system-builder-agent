@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <WaitlistTargetFramework Condition="'$(WaitlistTargetFramework)' == ''">net9.0</WaitlistTargetFramework>
+    <TargetFramework>$(WaitlistTargetFramework)</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../../../examples/dotnet-waitlist/Waitlist.csproj" />
+  </ItemGroup>
+</Project>

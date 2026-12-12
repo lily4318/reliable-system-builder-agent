@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>社區故事節｜首日場次</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Source Sans 3", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: #233b33;
+      background: #f6f2e8;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+
+    main {
+      width: min(100%, 48rem);
+      margin-inline: auto;
+      padding: clamp(1rem, 5vw, 3rem);
+    }
+
+    header {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(1.5rem, 6vw, 3rem);
+      border-top: 0.35rem solid #c87d49;
+      color: #fffaed;
+      background: #25463a;
+    }
+
+    /* The nested curves suggest the edges of an open book. */
+    header::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 0 auto;
+      width: 38%;
+      background: repeating-radial-gradient(ellipse at 110% 120%, transparent 0 0.85rem, #547260 0.9rem 0.98rem, transparent 1.03rem 1.65rem);
+    }
+
+    h1, caption, th[scope="row"] {
+      font-family: "Spectral", "Songti TC", "PMingLiU", serif;
+    }
+
+    h1 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(2rem, 7vw, 3.2rem);
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+    }
+
+    header time { font-size: 1.05rem; line-height: 1.6; }
+
+    table {
+      width: 100%;
+      margin-top: clamp(1.75rem, 6vw, 3rem);
+      border-collapse: collapse;
+      text-align: start;
+      line-height: 1.5;
+    }
+
+    caption {
+      padding-bottom: 0.7rem;
+      text-align: start;
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    th, td { padding: 0.9rem 0.25rem; text-align: start; }
+    th:first-child, td:first-child { padding-inline-start: 0; }
+    th:last-child, td:last-child { padding-inline-end: 0; }
+
+    thead {
+      border-block: 1px solid #8b968b;
+      color: #4a5d51;
+      font-size: 0.9rem;
+    }
+
+    thead th { padding-block: 0.45rem; font-weight: 600; }
+    tbody tr { border-bottom: 1px solid #c5cbbb; }
+    tbody th { font-size: clamp(1.15rem, 3.8vw, 1.5rem); }
+    tbody time { color: #92441f; font-weight: 700; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>社區故事節</h1>
+      <time datetime="2027-06-12">2027 年 6 月 12 日</time>
+    </header>
+    <table>
+      <caption>首日場次</caption>
+      <thead>
+        <tr><th scope="col">時間</th><th scope="col">場名</th><th scope="col">場地</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><time datetime="10:00">10:00</time></td>
+          <th scope="row">紙船旅行</th>
+          <td>小劇場</td>
+        </tr>
+        <tr>
+          <td><time datetime="14:30">14:30</time></td>
+          <th scope="row">月亮郵差</th>
+          <td>庭院</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

@@ -6,11 +6,13 @@
 - 初版已核對的歷史 baseline：commit `b1b5da9c2fecc24967854075aac492706a1ef06e`、CI Run `43203963325`。這個 commit 是「舊測試可通過」的回退參考，不代表新的恢復功能也已包含其中。
 
 ## PR／人工核准流程
+
+2026-12-11 使用者確認 [核心手冊](training/CORE_TRAINING_PRINCIPLES.md) 第4節的自身訓練常設授權：可自主準備與推進 PR、版本整合、發布及隔離部署，門檻具備後不因舊候選限制再請同一操作授權。以下既有獨立驗收、人審、平台規則、回退及正式發布證據仍適用；常設授權不等於審查者已核准特定 SHA，也不授權繞過保護。若待人審、工具或 CI，只停相應操作並接續其他專業訓練。
 1. 從最新 `main` 建分支，提出最小變更 PR，附最新來源 SHA、需求依據、去識別化案例、差異與復原策略。
 2. PR 必須通過 `agent-ci.yml`：全部單元測試、既有政策回歸、獨立恢復驗收、品質基準與隱私掃描。
 3. **非作者的人類審核者**檢查公開資料去識別化、是否更動正式 Agent 行為、來源競寫、測試合理性與危險能力。
 4. 使用 GitHub Repository Settings → Rules / Branch protection（名稱依 GitHub 介面版本），由帳號 Owner **另外手動設定** `main` 必須 PR、至少一位審核、必要狀態檢查成功、拒絕 force push／刪除。此 GitHub UI 設定**未在本次建立或驗證**，故不能宣稱已強制生效。
-5. 只有 Owner 或指定 release manager 能依審核記錄升版 `release/current_release.yaml`、CHANGELOG 與 GitHub tag/release。CI、Agent 自評或排程不得自動標 `formal_release_approved=true`。
+5. Owner 或已獲常設授權並具實際權限的 release manager 能依審核記錄升版 `release/current_release.yaml`、CHANGELOG 與 GitHub tag/release。CI、Agent 自評或排程不得自動標 `formal_release_approved=true`。
 6. 核准時須再次回讀新 main SHA、檔案、CI run 和 tag，記錄人工核准者及版本；沒有實際證據標 `RELEASE_APPROVAL_PENDING`。
 
 ## 回退（只作用於本公開 Agent）

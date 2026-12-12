@@ -1,0 +1,308 @@
+{
+  "lesson": "SQL 3.1.2",
+  "task_source_commit": "71a1626245db231f82e4d109907abf7cd1f913f6",
+  "scope": "Return original (Id, ProductNo), ordered by Id. NULL, empty, and exclusively ordinary-space product codes are ineligible. Match sales by textual ProductNo.",
+  "independent_prior_expectations": "All rows are invented for this QA. Pairs are [Id, ProductNo]. The negative control uses the same eligibility and sort as the candidate.",
+  "cases": [
+    {
+      "case": "mixed",
+      "products": [
+        [
+          45,
+          "QA-A14"
+        ],
+        [
+          83,
+          "QA-S19"
+        ],
+        [
+          12,
+          "QA-Z20"
+        ],
+        [
+          96,
+          null
+        ],
+        [
+          97,
+          ""
+        ]
+      ],
+      "details": [
+        [
+          12,
+          "QA-S19"
+        ],
+        [
+          103,
+          "QA-X99"
+        ]
+      ],
+      "expected": [
+        [
+          12,
+          "QA-Z20"
+        ],
+        [
+          45,
+          "QA-A14"
+        ]
+      ],
+      "not_in": [
+        [
+          12,
+          "QA-Z20"
+        ],
+        [
+          45,
+          "QA-A14"
+        ]
+      ]
+    },
+    {
+      "case": "empty_details",
+      "products": [
+        [
+          20,
+          "QA-LATE"
+        ],
+        [
+          11,
+          "QA-EARLY"
+        ],
+        [
+          4,
+          "   "
+        ],
+        [
+          2,
+          null
+        ]
+      ],
+      "details": [],
+      "expected": [
+        [
+          11,
+          "QA-EARLY"
+        ],
+        [
+          20,
+          "QA-LATE"
+        ]
+      ],
+      "not_in": [
+        [
+          11,
+          "QA-EARLY"
+        ],
+        [
+          20,
+          "QA-LATE"
+        ]
+      ]
+    },
+    {
+      "case": "all_sold",
+      "products": [
+        [
+          5,
+          "QA-05"
+        ],
+        [
+          8,
+          "QA-08"
+        ],
+        [
+          3,
+          ""
+        ]
+      ],
+      "details": [
+        [
+          800,
+          "QA-08"
+        ],
+        [
+          500,
+          "QA-05"
+        ]
+      ],
+      "expected": [],
+      "not_in": []
+    },
+    {
+      "case": "repeat_detail",
+      "products": [
+        [
+          45,
+          "QA-A14"
+        ],
+        [
+          83,
+          "QA-S19"
+        ],
+        [
+          12,
+          "QA-Z20"
+        ],
+        [
+          96,
+          null
+        ],
+        [
+          97,
+          ""
+        ]
+      ],
+      "details": [
+        [
+          12,
+          "QA-S19"
+        ],
+        [
+          103,
+          "QA-X99"
+        ],
+        [
+          104,
+          "QA-S19"
+        ]
+      ],
+      "expected": [
+        [
+          12,
+          "QA-Z20"
+        ],
+        [
+          45,
+          "QA-A14"
+        ]
+      ],
+      "not_in": [
+        [
+          12,
+          "QA-Z20"
+        ],
+        [
+          45,
+          "QA-A14"
+        ]
+      ]
+    },
+    {
+      "case": "null_added_to_repeat",
+      "products": [
+        [
+          45,
+          "QA-A14"
+        ],
+        [
+          83,
+          "QA-S19"
+        ],
+        [
+          12,
+          "QA-Z20"
+        ],
+        [
+          96,
+          null
+        ],
+        [
+          97,
+          ""
+        ]
+      ],
+      "details": [
+        [
+          12,
+          "QA-S19"
+        ],
+        [
+          103,
+          "QA-X99"
+        ],
+        [
+          104,
+          "QA-S19"
+        ],
+        [
+          105,
+          null
+        ]
+      ],
+      "expected": [
+        [
+          12,
+          "QA-Z20"
+        ],
+        [
+          45,
+          "QA-A14"
+        ]
+      ],
+      "not_in": []
+    },
+    {
+      "case": "no_products",
+      "products": [],
+      "details": [
+        [
+          17,
+          "NEW"
+        ],
+        [
+          18,
+          null
+        ]
+      ],
+      "expected": [],
+      "not_in": []
+    },
+    {
+      "case": "business_key_not_id",
+      "products": [
+        [
+          9,
+          "7"
+        ],
+        [
+          4,
+          "0007"
+        ],
+        [
+          2,
+          "    "
+        ],
+        [
+          1,
+          null
+        ]
+      ],
+      "details": [
+        [
+          4,
+          "7"
+        ]
+      ],
+      "expected": [
+        [
+          4,
+          "0007"
+        ]
+      ],
+      "not_in": [
+        [
+          4,
+          "0007"
+        ]
+      ],
+      "wrong_join_by_id": [
+        [
+          9,
+          "7"
+        ]
+      ]
+    }
+  ]
+}
